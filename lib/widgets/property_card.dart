@@ -1,17 +1,19 @@
+import 'package:airbnb_v1/controllers/wishlist_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../models/property.dart';
 
 class PropertyCard extends StatelessWidget {
   final Property property;
-  final bool isWishlisted;
   final Function(int) onToggleWishlist;
 
-  const PropertyCard({
+  PropertyCard({
     super.key,
     required this.property,
-    required this.isWishlisted,
     required this.onToggleWishlist,
   });
+
+  final wishListController = Get.find<WishlistController>();
 
   @override
   Widget build(BuildContext context) {
@@ -62,13 +64,17 @@ class PropertyCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                     child: Padding(
                       padding: const EdgeInsets.all(8),
-                      child: Icon(
-                        isWishlisted ? Icons.favorite : Icons.favorite_border,
-                        color: isWishlisted
-                            ? const Color(0xFFE11D48)
-                            : Colors.grey.shade700,
-                        size: 20,
-                      ),
+                      child: Obx(() {
+                        final isWishlisted = wishListController.wishlist
+                            .contains(property.id);
+                        return Icon(
+                          isWishlisted ? Icons.favorite : Icons.favorite_border,
+                          color: isWishlisted
+                              ? const Color(0xFFE11D48)
+                              : Colors.grey.shade700,
+                          size: 20,
+                        );
+                      }),
                     ),
                   ),
                 ),
@@ -109,10 +115,7 @@ class PropertyCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   property.location,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey.shade600,
-                  ),
+                  style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
                 ),
                 const SizedBox(height: 8),
                 Row(

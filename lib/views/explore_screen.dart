@@ -1,19 +1,16 @@
+import 'package:airbnb_v1/controllers/wishlist_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../models/property.dart';
 import '../widgets/property_card.dart';
 
 class ExploreScreen extends StatelessWidget {
-  final List<int> wishlist;
-  final Function(int) onToggleWishlist;
-
-  const ExploreScreen({
-    super.key,
-    required this.wishlist,
-    required this.onToggleWishlist,
-  });
+  const ExploreScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final wishlistController = Get.find<WishlistController>();
+
     return Scaffold(
       backgroundColor: const Color(0xFFF9FAFB),
       body: SafeArea(
@@ -99,8 +96,7 @@ class ExploreScreen extends StatelessWidget {
                     padding: const EdgeInsets.only(bottom: 24),
                     child: PropertyCard(
                       property: property,
-                      isWishlisted: wishlist.contains(property.id),
-                      onToggleWishlist: onToggleWishlist,
+                      onToggleWishlist: wishlistController.toggleWishlist,
                     ),
                   );
                 },

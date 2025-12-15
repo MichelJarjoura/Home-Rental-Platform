@@ -1,10 +1,13 @@
+import 'package:airbnb_v1/controllers/wishlist_controller.dart';
 import 'package:airbnb_v1/views/messages_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'views/explore_screen.dart';
 import 'views/wishlist_screen.dart';
 import 'views/profile_screen.dart';
 
 void main() {
+  Get.put(WishlistController());
   runApp(const MyApp());
 }
 
@@ -13,7 +16,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       title: 'AirBnB',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -39,23 +42,12 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
-  final List<int> _wishlist = [];
-
-  void _toggleWishlist(int id) {
-    setState(() {
-      if (_wishlist.contains(id)) {
-        _wishlist.remove(id);
-      } else {
-        _wishlist.add(id);
-      }
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
     final List<Widget> screens = [
-      ExploreScreen(wishlist: _wishlist, onToggleWishlist: _toggleWishlist),
-      WishlistScreen(wishlist: _wishlist, onToggleWishlist: _toggleWishlist),
+      ExploreScreen(),
+      WishlistScreen(),
       const MessagesScreen(),
       const ProfileScreen(),
     ];

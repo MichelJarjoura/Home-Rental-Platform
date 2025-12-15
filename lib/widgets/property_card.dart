@@ -5,13 +5,8 @@ import '../models/property.dart';
 
 class PropertyCard extends StatelessWidget {
   final Property property;
-  final Function(int) onToggleWishlist;
 
-  PropertyCard({
-    super.key,
-    required this.property,
-    required this.onToggleWishlist,
-  });
+  PropertyCard({super.key, required this.property});
 
   final wishListController = Get.find<WishlistController>();
 
@@ -60,7 +55,7 @@ class PropertyCard extends StatelessWidget {
                   color: Colors.white.withOpacity(0.9),
                   borderRadius: BorderRadius.circular(20),
                   child: InkWell(
-                    onTap: () => onToggleWishlist(property.id),
+                    onTap: () => wishListController.toggleWishlist(property.id),
                     borderRadius: BorderRadius.circular(20),
                     child: Padding(
                       padding: const EdgeInsets.all(8),

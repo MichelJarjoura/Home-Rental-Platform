@@ -44,10 +44,7 @@ class WishlistScreen extends StatelessWidget {
                     final property = wishlistedProperties[index];
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 24),
-                      child: PropertyCard(
-                        property: property,
-                        onToggleWishlist: wishlistController.toggleWishlist,
-                      ),
+                      child: PropertyCard(property: property),
                     );
                   },
                 );

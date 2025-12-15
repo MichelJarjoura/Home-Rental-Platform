@@ -7,8 +7,8 @@ import 'package:get/get_navigation/src/routes/get_route.dart';
 
 class AppPages {
   static final pages = [
-    //GetPage(name: Routes.explore, page: () => ExploreScreen()),
-    //GetPage(name: Routes.wishlist, page: () => WishlistScreen()),
+    GetPage(name: Routes.explore, page: () => ExploreScreen()),
+    GetPage(name: Routes.wishlist, page: () => WishlistScreen()),
     GetPage(name: Routes.messages, page: () => MessagesScreen()),
     GetPage(name: Routes.profile, page: () => ProfileScreen()),
   ];

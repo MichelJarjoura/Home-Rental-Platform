@@ -1,6 +1,4 @@
-import 'package:airbnb_v1/controllers/wishlist_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import '../models/property.dart';
 import '../widgets/property_card.dart';
 
@@ -9,8 +7,6 @@ class ExploreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final wishlistController = Get.find<WishlistController>();
-
     return Scaffold(
       backgroundColor: const Color(0xFFF9FAFB),
       body: SafeArea(
@@ -94,10 +90,7 @@ class ExploreScreen extends StatelessWidget {
                   final property = properties[index];
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 24),
-                    child: PropertyCard(
-                      property: property,
-                      onToggleWishlist: wishlistController.toggleWishlist,
-                    ),
+                    child: PropertyCard(property: property),
                   );
                 },
               ),

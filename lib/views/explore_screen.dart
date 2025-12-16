@@ -1,4 +1,4 @@
-import 'package:airbnb_v1/controllers/wishlist_controller.dart';
+import 'package:airbnb_v1/controllers/filter_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../models/property.dart';
@@ -9,8 +9,6 @@ class ExploreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final wishlistController = Get.find<WishlistController>();
-
     return Scaffold(
       backgroundColor: const Color(0xFFF9FAFB),
       body: SafeArea(
@@ -30,30 +28,21 @@ class ExploreScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   // Search Bar
                   Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: BoxDecoration(
                       color: Colors.grey.shade100,
                       borderRadius: BorderRadius.circular(30),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 8,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
                     ),
                     child: Row(
                       children: [
                         Icon(Icons.search, color: Colors.grey.shade600),
                         const SizedBox(width: 12),
-                        Text(
-                          'Search destinations',
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: Colors.grey.shade700,
+                        Expanded(
+                          child: TextField(
+                            decoration: InputDecoration(
+                              hintText: 'Search destinations',
+                              border: InputBorder.none,
+                            ),
                           ),
                         ),
                       ],
@@ -94,10 +83,7 @@ class ExploreScreen extends StatelessWidget {
                   final property = properties[index];
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 24),
-                    child: PropertyCard(
-                      property: property,
-                      onToggleWishlist: wishlistController.toggleWishlist,
-                    ),
+                    child: PropertyCard(property: property),
                   );
                 },
               ),
@@ -117,23 +103,40 @@ class _FilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade100,
+    final filterController = Get.find<FilterController>();
+
+    return Obx(() {
+      bool selected = filterController.isSelected(label);
+      return InkWell(
+        onTap: () => filterController.selectFilter(label),
         borderRadius: BorderRadius.circular(30),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: Colors.grey.shade700),
-          const SizedBox(width: 8),
-          Text(
-            label,
-            style: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          decoration: BoxDecoration(
+            color: selected ? Color(0xFFE11D48) : Colors.grey.shade100,
+            borderRadius: BorderRadius.circular(30),
           ),
-        ],
-      ),
-    );
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 16,
+                color: selected ? Colors.white : Colors.grey.shade700,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: selected ? Colors.white : Colors.grey.shade700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    });
   }
 }

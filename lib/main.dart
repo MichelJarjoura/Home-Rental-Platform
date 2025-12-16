@@ -1,3 +1,5 @@
+import 'package:airbnb_v1/controllers/filter_controller.dart';
+import 'package:airbnb_v1/controllers/navbar_controller.dart';
 import 'package:airbnb_v1/controllers/wishlist_controller.dart';
 import 'package:airbnb_v1/views/messages_screen.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +10,8 @@ import 'views/profile_screen.dart';
 
 void main() {
   Get.put(WishlistController());
+  Get.put(NavbarController());
+  Get.put(FilterController());
   runApp(const MyApp());
 }
 
@@ -28,48 +32,37 @@ class MyApp extends StatelessWidget {
         fontFamily: 'System',
       ),
       debugShowCheckedModeBanner: false,
-      home: const MainScreen(),
+      home: MainScreen(),
     );
   }
 }
 
-class MainScreen extends StatefulWidget {
+class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
 
   @override
-  State<MainScreen> createState() => _MainScreenState();
-}
-
-class _MainScreenState extends State<MainScreen> {
-  int _currentIndex = 0;
-
-  @override
   Widget build(BuildContext context) {
-    final List<Widget> screens = [
+    final navController = Get.find<NavbarController>();
+
+    final List<Widget> screens = const [
       ExploreScreen(),
       WishlistScreen(),
-      const MessagesScreen(),
-      const ProfileScreen(),
+      MessagesScreen(),
+      ProfileScreen(),
     ];
 
-    return Scaffold(
-      body: IndexedStack(index: _currentIndex, children: screens),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: Colors.grey.shade200, width: 1),
-          ),
+    return Obx(
+      () => Scaffold(
+        body: IndexedStack(
+          index: navController.currentIndex.value,
+          children: screens,
         ),
-        child: BottomNavigationBar(
-          currentIndex: _currentIndex,
-          onTap: (index) => setState(() => _currentIndex = index),
+        bottomNavigationBar: BottomNavigationBar(
+          currentIndex: navController.currentIndex.value,
+          onTap: navController.changeIndex,
           type: BottomNavigationBarType.fixed,
           selectedItemColor: const Color(0xFFE11D48),
           unselectedItemColor: Colors.grey.shade600,
-          selectedFontSize: 12,
-          unselectedFontSize: 12,
-          backgroundColor: Colors.white,
-          elevation: 0,
           items: const [
             BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Explore'),
             BottomNavigationBarItem(

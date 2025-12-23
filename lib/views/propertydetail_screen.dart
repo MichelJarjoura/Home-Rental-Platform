@@ -1,3 +1,4 @@
+import 'package:airbnb_v1/controllers/propertydetails_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../models/property.dart';
@@ -7,6 +8,8 @@ class PropertydetailScreen extends StatelessWidget {
   final Property property;
 
   PropertydetailScreen({super.key, required this.property});
+
+  final propDetailcontroller = Get.find<PropertyDetailController>();
 
   final wishlistController = Get.find<WishlistController>();
 
@@ -68,7 +71,7 @@ class PropertydetailScreen extends StatelessWidget {
                     children: [
                       /// TITLE
                       Text(
-                        property.title,
+                        propDetailcontroller.title,
                         style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
@@ -81,7 +84,7 @@ class PropertydetailScreen extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            property.location,
+                            propDetailcontroller.location,
                             style: TextStyle(
                               color: Colors.grey.shade600,
                               fontSize: 14,
@@ -101,7 +104,7 @@ class PropertydetailScreen extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            '\$${property.price}',
+                            '\$${propDetailcontroller.price}',
                             style: const TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.bold,
@@ -169,7 +172,7 @@ class PropertydetailScreen extends StatelessWidget {
                 onPressed: () {},
                 child: const Text(
                   'Book now',
-                  style: TextStyle(fontSize: 16, color: Colors.white),
+                  style: TextStyle(fontSize: 16, color: Colors.white70),
                 ),
               ),
             ),

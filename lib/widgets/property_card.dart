@@ -1,3 +1,4 @@
+import 'package:airbnb_v1/controllers/propertydetails_controller.dart';
 import 'package:airbnb_v1/controllers/wishlist_controller.dart';
 import 'package:airbnb_v1/views/propertydetail_screen.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +17,12 @@ class PropertyCard extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.deferToChild,
       onTap: () {
-        Get.to(PropertydetailScreen(property: property));
+        Get.to(
+          () => PropertydetailScreen(property: property),
+          binding: BindingsBuilder(() {
+            Get.put(PropertyDetailController(property));
+          }),
+        );
       },
 
       child: Container(

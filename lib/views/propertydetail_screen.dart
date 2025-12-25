@@ -24,43 +24,88 @@ class PropertydetailScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 /// IMAGE
-                Stack(
-                  children: [
-                    Image.network(
-                      property.image,
-                      height: 300,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                    ),
-
-                    /// BACK BUTTON
-                    Positioned(
-                      top: 40,
-                      left: 16,
-                      child: _circleButton(
-                        icon: Icons.arrow_back,
-                        onTap: () => Get.back(),
+                SizedBox(
+                  height: 300,
+                  child: Stack(
+                    children: [
+                      PageView.builder(
+                        physics: const BouncingScrollPhysics(
+                          parent: PageScrollPhysics(),
+                        ),
+                        itemCount: property.images.length,
+                        onPageChanged: propDetailcontroller.onImageChanged,
+                        itemBuilder: (context, index) {
+                          return Image.asset(
+                            property.images[index],
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          );
+                        },
                       ),
-                    ),
 
-                    /// WISHLIST
-                    Positioned(
-                      top: 40,
-                      right: 16,
-                      child: Obx(() {
-                        final isWishlisted = wishlistController.wishlist
-                            .contains(property.id);
-                        return _circleButton(
-                          icon: isWishlisted
-                              ? Icons.favorite
-                              : Icons.favorite_border,
-                          color: isWishlisted ? Colors.red : Colors.black,
-                          onTap: () =>
-                              wishlistController.toggleWishlist(property.id),
-                        );
-                      }),
-                    ),
-                  ],
+                      /// BACK BUTTON
+                      Positioned(
+                        top: 40,
+                        left: 16,
+                        child: _circleButton(
+                          icon: Icons.arrow_back,
+                          onTap: () => Get.back(),
+                        ),
+                      ),
+
+                      /// WISHLIST
+                      Positioned(
+                        top: 40,
+                        right: 16,
+                        child: Obx(() {
+                          final isWishlisted = wishlistController.wishlist
+                              .contains(property.id);
+                          return _circleButton(
+                            icon: isWishlisted
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            color: isWishlisted ? Colors.red : Colors.black,
+                            onTap: () =>
+                                wishlistController.toggleWishlist(property.id),
+                          );
+                        }),
+                      ),
+
+                      /// DOT INDICATOR
+                      Positioned(
+                        bottom: 12,
+                        left: 0,
+                        right: 0,
+                        child: Obx(() {
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: List.generate(
+                              property.images.length,
+                              (index) => Container(
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                ),
+                                width:
+                                    propDetailcontroller.currentImage.value ==
+                                        index
+                                    ? 10
+                                    : 6,
+                                height: 6,
+                                decoration: BoxDecoration(
+                                  color:
+                                      propDetailcontroller.currentImage.value ==
+                                          index
+                                      ? Colors.white
+                                      : Colors.white54,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
+                      ),
+                    ],
+                  ),
                 ),
 
                 /// DETAILS
@@ -71,7 +116,7 @@ class PropertydetailScreen extends StatelessWidget {
                     children: [
                       /// TITLE
                       Text(
-                        propDetailcontroller.title,
+                        property.title,
                         style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
@@ -84,7 +129,7 @@ class PropertydetailScreen extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            propDetailcontroller.location,
+                            property.location,
                             style: TextStyle(
                               color: Colors.grey.shade600,
                               fontSize: 14,
@@ -104,7 +149,7 @@ class PropertydetailScreen extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            '\$${propDetailcontroller.price}',
+                            '\$${property.price}',
                             style: const TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.bold,

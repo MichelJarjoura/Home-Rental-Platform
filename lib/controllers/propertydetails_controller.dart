@@ -6,8 +6,9 @@ class PropertyDetailController extends GetxController {
 
   PropertyDetailController(this.property);
 
-  int get price => property.price;
-  String get title => property.title;
-  String get location => property.location;
-  double get rating => property.rating;
+  var currentImage = 0.obs;
+
+  void onImageChanged(int index) {
+    currentImage.value = index;
+  }
 }

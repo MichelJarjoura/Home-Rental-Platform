@@ -47,8 +47,8 @@ class PropertyCard extends StatelessWidget {
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(16),
                   ),
-                  child: Image.network(
-                    property.image,
+                  child: Image.asset(
+                    property.images[0],
                     height: 240,
                     width: double.infinity,
                     fit: BoxFit.cover,

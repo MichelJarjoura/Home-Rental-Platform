@@ -2,30 +2,35 @@ import 'package:airbnb_v1/controllers/filter_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class FilterChip extends StatelessWidget {
-  final IconData icon;
+class _FilterChip extends StatelessWidget {
   final String label;
+  final IconData icon;
+  final VoidCallback onTap;
 
-  const FilterChip({super.key, required this.icon, required this.label});
+  const _FilterChip({
+    required this.label,
+    required this.icon,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final filterController = Get.find<FilterController>();
+    final filter = Get.find<FilterController>();
 
     return Obx(() {
-      bool selected = filterController.isSelected(label);
+      final selected = filter.isSelected(label);
+
       return InkWell(
-        onTap: () => filterController.activateFilter(label),
+        onTap: onTap,
         borderRadius: BorderRadius.circular(30),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           decoration: BoxDecoration(
-            color: selected ? Color(0xFFE11D48) : Colors.grey.shade100,
+            color: selected ? const Color(0xFFE11D48) : Colors.grey.shade100,
             borderRadius: BorderRadius.circular(30),
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 icon,
@@ -36,7 +41,6 @@ class FilterChip extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 14,
                   color: selected ? Colors.white : Colors.grey.shade700,
                 ),
               ),

@@ -1,4 +1,5 @@
 import 'package:airbnb_v1/controllers/filter_controller.dart';
+import 'package:airbnb_v1/widgets/searchbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../models/property.dart';
@@ -27,27 +28,7 @@ class ExploreScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   // Search Bar
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade100,
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.search, color: Colors.grey.shade600),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: TextField(
-                            decoration: InputDecoration(
-                              hintText: 'Search destinations',
-                              border: InputBorder.none,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  Searchbar(),
                   const SizedBox(height: 16),
                   //Filters
                   SingleChildScrollView(

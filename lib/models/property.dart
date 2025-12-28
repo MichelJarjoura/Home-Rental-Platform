@@ -4,6 +4,7 @@ class Property {
   final String location;
   final double price;
   final double rating;
+  final int guests;
   final String description;
   final List<String> images;
 
@@ -13,6 +14,7 @@ class Property {
     required this.location,
     required this.price,
     required this.rating,
+    required this.guests,
     required this.description,
     required this.images,
   });
@@ -22,9 +24,10 @@ final List<Property> properties = [
   Property(
     id: 1,
     title: 'Modern Downtown Loft',
-    location: 'New York, NY',
+    location: 'Damascus',
     price: 189,
     rating: 4.95,
+    guests: 4,
     description:
         'A modern downtown loft with stunning city views and contemporary amenities.',
     images: [
@@ -36,9 +39,10 @@ final List<Property> properties = [
   Property(
     id: 2,
     title: 'Cozy Forest Cabin',
-    location: 'Asheville, NC',
+    location: 'Damascus',
     price: 145,
     rating: 4.88,
+    guests: 2,
     description:
         'A cozy forest cabin nestled in the woods with a fireplace and scenic views.',
     images: [
@@ -50,9 +54,10 @@ final List<Property> properties = [
   Property(
     id: 3,
     title: 'Beachfront Villa',
-    location: 'Malibu, CA',
+    location: 'Dubai',
     price: 425,
     rating: 4.99,
+    guests: 6,
     description:
         'A luxurious beachfront villa with stunning ocean views and premium amenities.',
     images: [
@@ -64,9 +69,10 @@ final List<Property> properties = [
   Property(
     id: 4,
     title: 'Luxury Penthouse',
-    location: 'Miami, FL',
+    location: 'Dubai',
     price: 350,
     rating: 4.92,
+    guests: 4,
     description:
         'A luxurious penthouse in the heart of Miami with stunning city views and premium amenities.',
     images: [
@@ -78,9 +84,10 @@ final List<Property> properties = [
   Property(
     id: 5,
     title: 'Countryside Cottage',
-    location: 'Cotswolds, UK',
+    location: 'Aleppo',
     price: 165,
     rating: 4.85,
+    guests: 4,
     description:
         'A charming countryside cottage surrounded by beautiful gardens and peaceful surroundings.',
     images: [

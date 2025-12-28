@@ -15,7 +15,7 @@ class FilterChip extends StatelessWidget {
     return Obx(() {
       bool selected = filterController.isSelected(label);
       return InkWell(
-        onTap: () => filterController.selectFilter(label),
+        onTap: () => filterController.activateFilter(label),
         borderRadius: BorderRadius.circular(30),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),

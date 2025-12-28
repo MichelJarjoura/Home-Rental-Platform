@@ -1,3 +1,4 @@
+import 'package:airbnb_v1/controllers/booking_controller.dart';
 import 'package:airbnb_v1/controllers/propertydetails_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -9,8 +10,8 @@ class PropertydetailScreen extends StatelessWidget {
 
   PropertydetailScreen({super.key, required this.property});
 
+  final bookingController = Get.put(BookingController());
   final propDetailcontroller = Get.find<PropertyDetailController>();
-
   final wishlistController = Get.find<WishlistController>();
 
   @override
@@ -20,12 +21,13 @@ class PropertydetailScreen extends StatelessWidget {
       body: Stack(
         children: [
           SingleChildScrollView(
+            padding: const EdgeInsets.only(bottom: 140),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                /// IMAGE
+                /// IMAGE SLIDER
                 SizedBox(
-                  height: 300,
+                  height: 320,
                   child: Stack(
                     children: [
                       PageView.builder(
@@ -43,7 +45,7 @@ class PropertydetailScreen extends StatelessWidget {
                         },
                       ),
 
-                      /// BACK BUTTON
+                      /// BACK
                       Positioned(
                         top: 40,
                         left: 16,
@@ -71,7 +73,7 @@ class PropertydetailScreen extends StatelessWidget {
                         }),
                       ),
 
-                      /// DOT INDICATOR
+                      /// DOTS
                       Positioned(
                         bottom: 12,
                         left: 0,
@@ -108,81 +110,24 @@ class PropertydetailScreen extends StatelessWidget {
                   ),
                 ),
 
-                /// DETAILS
+                /// CONTENT
                 Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      /// TITLE
-                      Text(
-                        property.title,
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-
-                      const SizedBox(height: 8),
-
-                      /// LOCATION + RATING
-                      Row(
-                        children: [
-                          Text(
-                            property.location,
-                            style: TextStyle(
-                              color: Colors.grey.shade600,
-                              fontSize: 14,
-                            ),
-                          ),
-                          const Spacer(),
-                          const Icon(Icons.star, size: 16),
-                          const SizedBox(width: 4),
-                          Text(property.rating.toString()),
-                        ],
-                      ),
-
                       const SizedBox(height: 16),
-                      const Divider(),
-
-                      /// PRICE
-                      Row(
-                        children: [
-                          Text(
-                            '\$${property.price}',
-                            style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const Text(' / night'),
-                        ],
+                      _TitleSection(property),
+                      const Divider(height: 32),
+                      _PriceSection(property),
+                      const Divider(height: 32),
+                      _DescriptionSection(),
+                      const Divider(height: 32),
+                      _BookingSection(
+                        property: property,
+                        bookingController: bookingController,
+                        context: context,
                       ),
-
-                      const SizedBox(height: 24),
-
-                      /// DESCRIPTION
-                      const Text(
-                        'About this place',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-
-                      const SizedBox(height: 8),
-
-                      Text(
-                        // property description
-                        'A beautiful place to stay with great amenities and a comfortable atmosphere.',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.grey.shade700,
-                          height: 1.5,
-                        ),
-                      ),
-
-                      const SizedBox(height: 80),
                     ],
                   ),
                 ),
@@ -190,7 +135,7 @@ class PropertydetailScreen extends StatelessWidget {
             ),
           ),
 
-          /// BOOK BUTTON
+          /// BOTTOM BAR
           Positioned(
             bottom: 0,
             left: 0,
@@ -198,34 +143,50 @@ class PropertydetailScreen extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                //color: Colors.white,
+                color: Colors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 10,
+                    color: Colors.black.withOpacity(0.08),
+                    blurRadius: 12,
                   ),
                 ],
               ),
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFE11D48),
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+              child: Obx(() {
+                return ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFE11D48),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
-                ),
-                onPressed: () {},
-                child: const Text(
-                  'Book now',
-                  style: TextStyle(fontSize: 16, color: Colors.white70),
-                ),
-              ),
+                  onPressed: bookingController.canBook
+                      ? () {
+                          Get.snackbar(
+                            'Reserved',
+                            'Your stay has been reserved successfully',
+                            snackPosition: SnackPosition.BOTTOM,
+                          );
+                        }
+                      : null,
+                  child: const Text(
+                    'Reserve',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
+                );
+              }),
             ),
           ),
         ],
       ),
     );
   }
+
+  /// ---------- UI HELPERS ----------
 
   Widget _circleButton({
     required IconData icon,
@@ -246,4 +207,122 @@ class PropertydetailScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// ---------- SECTIONS ----------
+
+Widget _TitleSection(Property property) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        property.title,
+        style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+      ),
+      const SizedBox(height: 8),
+      Row(
+        children: [
+          const Icon(Icons.star, size: 16),
+          const SizedBox(width: 4),
+          Text(property.rating.toString()),
+          const SizedBox(width: 12),
+          Text(
+            property.location,
+            style: TextStyle(color: Colors.grey.shade600),
+          ),
+        ],
+      ),
+    ],
+  );
+}
+
+Widget _PriceSection(Property property) {
+  return Row(
+    children: [
+      Text(
+        '\$${property.price}',
+        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+      ),
+      const Text(' night'),
+    ],
+  );
+}
+
+Widget _DescriptionSection() {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: const [
+      Text(
+        'About this place',
+        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+      ),
+      SizedBox(height: 8),
+      Text(
+        'A beautiful place to stay with great amenities and a comfortable atmosphere.',
+        style: TextStyle(height: 1.5),
+      ),
+    ],
+  );
+}
+
+Widget _BookingSection({
+  required Property property,
+  required BookingController bookingController,
+  required BuildContext context,
+}) {
+  return Container(
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      border: Border.all(color: Colors.grey.shade300),
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Your trip',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 12),
+        InkWell(
+          onTap: () async {
+            final range = await showDateRangePicker(
+              context: context,
+              firstDate: DateTime.now(),
+              lastDate: DateTime.now().add(const Duration(days: 365)),
+            );
+            if (range != null) {
+              bookingController.setDates(range.start, range.end);
+            }
+          },
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              border: Border.all(color: Colors.grey.shade300),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Obx(() {
+              final inDate = bookingController.checkIn.value;
+              final outDate = bookingController.checkOut.value;
+              return Text(
+                inDate == null
+                    ? 'Add dates'
+                    : '${inDate.toLocal().toString().split(' ')[0]} → '
+                          '${outDate!.toLocal().toString().split(' ')[0]}',
+              );
+            }),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Obx(() {
+          if (!bookingController.canBook) return const SizedBox();
+          return Text(
+            '${bookingController.nights} nights · '
+            'Total \$${bookingController.totalPrice(property.price)}',
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          );
+        }),
+      ],
+    ),
+  );
 }

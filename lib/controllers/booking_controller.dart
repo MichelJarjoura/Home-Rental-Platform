@@ -1,8 +1,12 @@
+import 'package:airbnb_v1/models/property.dart';
 import 'package:get/get.dart';
+import '../models/booking.dart';
 
 class BookingController extends GetxController {
   Rx<DateTime?> checkIn = Rx<DateTime?>(null);
   Rx<DateTime?> checkOut = Rx<DateTime?>(null);
+
+  RxList<Booking> bookings = <Booking>[].obs;
 
   void setDates(DateTime start, DateTime end) {
     checkIn.value = start;
@@ -14,9 +18,51 @@ class BookingController extends GetxController {
     return checkOut.value!.difference(checkIn.value!).inDays;
   }
 
+  bool get canBook => nights > 0;
+
+  /// CONFIRM BOOKING
+  void confirmBooking(Property property) {
+    bookings.add(
+      Booking(
+        property: property,
+        checkIn: checkIn.value!,
+        checkOut: checkOut.value!,
+        status: BookingStatus.confirmed,
+        createdAt: DateTime.now(),
+      ),
+    );
+
+    clearDates();
+  }
+
+  /// DECLINE / CANCEL
+  void declineBooking(Property property) {
+    bookings.add(
+      Booking(
+        property: property,
+        checkIn: checkIn.value!,
+        checkOut: checkOut.value!,
+        status: BookingStatus.declined,
+        createdAt: DateTime.now(),
+      ),
+    );
+
+    clearDates();
+  }
+
+  void clearDates() {
+    checkIn.value = null;
+    checkOut.value = null;
+  }
+
+  /// FILTERS
+  List<Booking> get confirmedBookings =>
+      bookings.where((b) => b.status == BookingStatus.confirmed).toList();
+
+  List<Booking> get declinedBookings =>
+      bookings.where((b) => b.status == BookingStatus.declined).toList();
+
   double totalPrice(double pricePerNight) {
     return nights * pricePerNight;
   }
-
-  bool get canBook => nights > 0;
 }

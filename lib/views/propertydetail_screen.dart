@@ -10,7 +10,7 @@ class PropertydetailScreen extends StatelessWidget {
 
   PropertydetailScreen({super.key, required this.property});
 
-  final bookingController = Get.put(BookingController());
+  final bookingController = Get.find<BookingController>();
   final propDetailcontroller = Get.find<PropertyDetailController>();
   final wishlistController = Get.find<WishlistController>();
 
@@ -162,6 +162,8 @@ class PropertydetailScreen extends StatelessWidget {
                   ),
                   onPressed: bookingController.canBook
                       ? () {
+                          bookingController.confirmBooking(property);
+
                           Get.snackbar(
                             'Reserved',
                             'Your stay has been reserved successfully',

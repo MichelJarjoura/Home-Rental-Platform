@@ -1,8 +1,9 @@
+import 'package:airbnb_v1/controllers/booking_controller.dart';
 import 'package:airbnb_v1/controllers/filter_controller.dart';
 import 'package:airbnb_v1/controllers/navbar_controller.dart';
 import 'package:airbnb_v1/controllers/property_controller';
 import 'package:airbnb_v1/controllers/wishlist_controller.dart';
-import 'package:airbnb_v1/views/messages_screen.dart';
+import 'package:airbnb_v1/views/history_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'views/explore_screen.dart';
@@ -14,6 +15,7 @@ void main() {
   Get.put(NavbarController());
   Get.put(FilterController());
   Get.put(PropertyController());
+  Get.put(BookingController());
   runApp(const MyApp());
 }
 
@@ -46,10 +48,10 @@ class MainScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final navController = Get.find<NavbarController>();
 
-    final List<Widget> screens = const [
+    final List<Widget> screens = [
       ExploreScreen(),
       WishlistScreen(),
-      MessagesScreen(),
+      BookingHistoryScreen(),
       ProfileScreen(),
     ];
 
@@ -73,9 +75,9 @@ class MainScreen extends StatelessWidget {
               label: 'Wishlist',
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.message_outlined),
-              activeIcon: Icon(Icons.message),
-              label: 'Chats',
+              icon: Icon(Icons.history_outlined),
+              activeIcon: Icon(Icons.history),
+              label: 'History',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.person_outline),

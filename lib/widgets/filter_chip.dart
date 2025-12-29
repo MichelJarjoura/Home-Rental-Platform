@@ -2,12 +2,12 @@ import 'package:airbnb_v1/controllers/filter_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class _FilterChip extends StatelessWidget {
+class FilterChip extends StatelessWidget {
   final String label;
   final IconData icon;
   final VoidCallback onTap;
 
-  const _FilterChip({
+  const FilterChip({
     required this.label,
     required this.icon,
     required this.onTap,

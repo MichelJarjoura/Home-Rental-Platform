@@ -1,5 +1,6 @@
 import 'package:airbnb_v1/controllers/property_controller';
-import 'package:flutter/material.dart';
+import 'package:airbnb_v1/widgets/filter_chip.dart';
+import 'package:flutter/material.dart' hide FilterChip;
 import 'package:get/get.dart';
 import '../controllers/filter_controller.dart';
 import '../widgets/property_card.dart';
@@ -36,19 +37,19 @@ class ExploreScreen extends StatelessWidget {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
-                        _FilterChip(
+                        FilterChip(
                           label: 'Location',
                           icon: Icons.location_on_outlined,
                           onTap: () => _locationSheet(context),
                         ),
                         const SizedBox(width: 12),
-                        _FilterChip(
+                        FilterChip(
                           label: 'Price',
                           icon: Icons.attach_money,
                           onTap: () => _priceSheet(context),
                         ),
                         const SizedBox(width: 12),
-                        _FilterChip(
+                        FilterChip(
                           label: 'Guests',
                           icon: Icons.people_outline,
                           onTap: () => _guestsSheet(context),
@@ -86,55 +87,7 @@ class ExploreScreen extends StatelessWidget {
   }
 }
 
-class _FilterChip extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final VoidCallback onTap;
-
-  const _FilterChip({
-    required this.label,
-    required this.icon,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final filter = Get.find<FilterController>();
-
-    return Obx(() {
-      final selected = filter.isSelected(label);
-
-      return InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(30),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          decoration: BoxDecoration(
-            color: selected ? const Color(0xFFE11D48) : Colors.grey.shade100,
-            borderRadius: BorderRadius.circular(30),
-          ),
-          child: Row(
-            children: [
-              Icon(
-                icon,
-                size: 16,
-                color: selected ? Colors.white : Colors.grey.shade700,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  color: selected ? Colors.white : Colors.grey.shade700,
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    });
-  }
-}
+//=============================================================================
 
 void _locationSheet(BuildContext context) {
   final filter = Get.find<FilterController>();

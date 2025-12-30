@@ -30,7 +30,7 @@ class AuthScreen extends StatelessWidget {
                       child: Column(
                         children: [
                         
-                          Image.asset('assets/img/logo_transperant_light.png',height: 100,width: 100,),
+                          Image.asset('assets/images/logo_transperant_light.png',height: 100,width: 100,),
                           Text('Loco Renting',style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: const Color.fromARGB(255, 237, 255, 254)),),
                           SizedBox(height: 20,)
                         ],

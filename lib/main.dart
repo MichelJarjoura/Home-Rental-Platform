@@ -3,6 +3,7 @@ import 'package:airbnb_v1/controllers/filter_controller.dart';
 import 'package:airbnb_v1/controllers/navbar_controller.dart';
 import 'package:airbnb_v1/controllers/property_controller';
 import 'package:airbnb_v1/controllers/wishlist_controller.dart';
+import 'package:airbnb_v1/views/auth/auth_screen.dart';
 import 'package:airbnb_v1/views/main_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -34,7 +35,7 @@ class MyApp extends StatelessWidget {
         fontFamily: 'System',
       ),
       debugShowCheckedModeBanner: false,
-      home: MainScreen(),
+      home: AuthScreen(),
     );
   }
 }

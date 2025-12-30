@@ -4,7 +4,6 @@ import 'package:airbnb_v1/controllers/filter_controller.dart';
 import 'package:airbnb_v1/controllers/navbar_controller.dart';
 import 'package:airbnb_v1/controllers/property_controller';
 import 'package:airbnb_v1/controllers/wishlist_controller.dart';
-import 'package:airbnb_v1/main.dart';
 import 'package:airbnb_v1/views/main_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_instance/src/extension_instance.dart';

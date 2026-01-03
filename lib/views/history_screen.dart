@@ -1,3 +1,4 @@
+import 'package:airbnb_v1/models/booking.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/booking_controller.dart';
@@ -18,10 +19,12 @@ class BookingHistoryScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           children: [
             _section(
+              context: context,
               title: 'Upcoming & Past Trips',
               bookings: bookingController.confirmedBookings,
             ),
             _section(
+              context: context,
               title: 'Cancelled',
               bookings: bookingController.declinedBookings,
             ),
@@ -31,7 +34,11 @@ class BookingHistoryScreen extends StatelessWidget {
     );
   }
 
-  Widget _section({required String title, required List bookings}) {
+  Widget _section({
+    required BuildContext context,
+    required String title,
+    required List bookings,
+  }) {
     if (bookings.isEmpty) return const SizedBox();
 
     return Column(
@@ -45,15 +52,76 @@ class BookingHistoryScreen extends StatelessWidget {
         ...bookings.map((booking) {
           return Card(
             margin: const EdgeInsets.only(bottom: 12),
-            child: ListTile(
-              title: Text(booking.property.title),
-              subtitle: Text(
-                '${booking.checkIn.toString().split(' ')[0]} → '
-                '${booking.checkOut.toString().split(' ')[0]}',
-              ),
-              trailing: Text(
-                '\$${booking.totalPrice()}',
-                style: const TextStyle(fontWeight: FontWeight.bold),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(booking.property.title),
+                    subtitle: Text(
+                      '${booking.checkIn.toString().split(' ')[0]} → '
+                      '${booking.checkOut.toString().split(' ')[0]}',
+                    ),
+                    trailing: Text(
+                      '\$${booking.totalPrice()}',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+
+                  if (booking.status == BookingStatus.confirmed) ...[
+                    const Divider(),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        TextButton(
+                          onPressed: () async {
+                            final picked = await showDateRangePicker(
+                              context: context,
+                              firstDate: DateTime.now(),
+                              lastDate: DateTime.now().add(
+                                const Duration(days: 365),
+                              ),
+                              initialDateRange: DateTimeRange(
+                                start: booking.checkIn,
+                                end: booking.checkOut,
+                              ),
+                            );
+
+                            if (picked != null) {
+                              bookingController.editBooking(
+                                booking,
+                                picked.start,
+                                picked.end,
+                              );
+                            }
+                          },
+                          child: const Text('Edit'),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            Get.defaultDialog(
+                              title: 'Cancel booking?',
+                              middleText: 'This action cannot be undone',
+                              textConfirm: 'Yes, cancel',
+                              textCancel: 'No',
+                              confirmTextColor: Colors.white,
+                              onConfirm: () {
+                                bookingController.cancelBooking(booking);
+                                Get.back();
+                              },
+                            );
+                          },
+                          child: const Text(
+                            'Cancel',
+                            style: TextStyle(color: Colors.red),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ],
               ),
             ),
           );

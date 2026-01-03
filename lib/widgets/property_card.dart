@@ -14,6 +14,8 @@ class PropertyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return GestureDetector(
       behavior: HitTestBehavior.deferToChild,
       onTap: () {
@@ -27,7 +29,7 @@ class PropertyCard extends StatelessWidget {
 
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: theme.cardColor,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
@@ -55,7 +57,7 @@ class PropertyCard extends StatelessWidget {
                     errorBuilder: (context, error, stackTrace) {
                       return Container(
                         height: 240,
-                        color: Colors.grey.shade200,
+                        color: theme.dividerColor,
                         child: const Icon(Icons.image, size: 64),
                       );
                     },
@@ -65,7 +67,7 @@ class PropertyCard extends StatelessWidget {
                   top: 12,
                   right: 12,
                   child: Material(
-                    color: Colors.white.withOpacity(0.9),
+                    color: theme.cardColor.withOpacity(0.7),
                     borderRadius: BorderRadius.circular(20),
                     child: InkWell(
                       onTap: () =>

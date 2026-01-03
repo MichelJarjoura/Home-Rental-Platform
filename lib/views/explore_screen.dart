@@ -12,19 +12,19 @@ class ExploreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final propertyController = Get.find<PropertyController>();
-
+    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: const Color(0xFFF9FAFB),
+      backgroundColor: theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: Column(
           children: [
             Container(
-              color: Colors.white,
+              color: theme.cardColor,
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Where to?',
                     style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
                   ),

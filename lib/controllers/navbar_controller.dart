@@ -12,7 +12,7 @@ class NavbarController extends GetxController {
     ExploreScreen(),
     WishlistScreen(),
     const MessagesScreen(),
-    const ProfileScreen(),
+    ProfileScreen(),
   ];
 
   void changeIndex(int index) {

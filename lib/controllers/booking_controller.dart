@@ -65,4 +65,32 @@ class BookingController extends GetxController {
   double totalPrice(double pricePerNight) {
     return nights * pricePerNight;
   }
+
+  void cancelBooking(Booking booking) {
+    final index = bookings.indexOf(booking);
+
+    if (index != -1) {
+      bookings[index] = Booking(
+        property: booking.property,
+        checkIn: booking.checkIn,
+        checkOut: booking.checkOut,
+        status: BookingStatus.declined,
+        createdAt: booking.createdAt,
+      );
+    }
+  }
+
+  void editBooking(Booking booking, DateTime newCheckIn, DateTime newCheckOut) {
+    final index = bookings.indexOf(booking);
+
+    if (index != -1) {
+      bookings[index] = Booking(
+        property: booking.property,
+        checkIn: newCheckIn,
+        checkOut: newCheckOut,
+        status: booking.status, // keep confirmed
+        createdAt: booking.createdAt,
+      );
+    }
+  }
 }

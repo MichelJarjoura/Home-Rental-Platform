@@ -1,44 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../controllers/theme_controller.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final ThemeController themeController = Get.find<ThemeController>();
+    final theme = Theme.of(context);
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF9FAFB),
+      backgroundColor: theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: Column(
           children: [
             // Header
             Container(
-              color: Colors.white,
+              color: theme.cardColor,
               padding: const EdgeInsets.all(16),
               width: double.infinity,
-              child: const Text(
+              child: Text(
                 'Profile',
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
+
             // Content
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
                   // User Info Card
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 10,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    padding: const EdgeInsets.all(24),
+                  _Card(
                     child: Row(
                       children: [
                         Container(
@@ -84,39 +80,41 @@ class ProfileScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+
                   const SizedBox(height: 16),
+
                   // Stats
                   Row(
-                    children: [
+                    children: const [
                       Expanded(
                         child: _StatCard(value: '12', label: 'Trips'),
                       ),
-                      const SizedBox(width: 16),
+                      SizedBox(width: 16),
                       Expanded(
                         child: _StatCard(value: '8', label: 'Reviews'),
                       ),
-                      const SizedBox(width: 16),
+                      SizedBox(width: 16),
                       Expanded(
                         child: _StatCard(value: '5', label: 'Wishlists'),
                       ),
                     ],
                   ),
+
                   const SizedBox(height: 24),
-                  // Menu Items
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 10,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
+
+                  // Settings / Menu
+                  _Card(
                     child: Column(
                       children: [
+                        // 🌙 DARK MODE TOGGLE (HERE 👇)
+                        Obx(
+                          () => _ThemeToggleItem(
+                            isDark: themeController.isDark.value,
+                            onChanged: (_) => themeController.toggleTheme(),
+                          ),
+                        ),
+                        const Divider(height: 1),
+
                         _MenuItem(
                           icon: Icons.settings_outlined,
                           label: 'Account Settings',
@@ -149,50 +147,35 @@ class ProfileScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+
                   const SizedBox(height: 16),
+
                   // Logout
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
+                  _Card(
+                    child: InkWell(
+                      onTap: () {},
                       borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 10,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        onTap: () {},
-                        borderRadius: BorderRadius.circular(16),
-                        child: const Padding(
-                          padding: EdgeInsets.all(16),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.logout,
+                      child: const Padding(
+                        padding: EdgeInsets.all(16),
+                        child: Row(
+                          children: [
+                            Icon(Icons.logout, color: Color(0xFFE11D48)),
+                            SizedBox(width: 12),
+                            Text(
+                              'Log Out',
+                              style: TextStyle(
+                                fontSize: 16,
                                 color: Color(0xFFE11D48),
-                                size: 20,
                               ),
-                              SizedBox(width: 12),
-                              Text(
-                                'Log Out',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Color(0xFFE11D48),
-                                ),
-                              ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ),
+
                   const SizedBox(height: 24),
-                  // Version
+
                   const Center(
                     child: Text(
                       'Version 1.0.0',
@@ -209,18 +192,19 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-class _StatCard extends StatelessWidget {
-  final String value;
-  final String label;
+/* ===================== WIDGETS ===================== */
 
-  const _StatCard({required this.value, required this.label});
+class _Card extends StatelessWidget {
+  final Widget child;
+
+  const _Card({required this.child});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -230,6 +214,20 @@ class _StatCard extends StatelessWidget {
         ],
       ),
       padding: const EdgeInsets.all(16),
+      child: child,
+    );
+  }
+}
+
+class _StatCard extends StatelessWidget {
+  final String value;
+  final String label;
+
+  const _StatCard({required this.value, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return _Card(
       child: Column(
         children: [
           Text(
@@ -264,24 +262,44 @@ class _MenuItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Icon(icon, size: 20, color: Colors.grey.shade600),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(label, style: const TextStyle(fontSize: 16)),
-              ),
-              Icon(Icons.chevron_right, color: Colors.grey.shade400),
-            ],
-          ),
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            Icon(icon, size: 20, color: Colors.grey.shade600),
+            const SizedBox(width: 12),
+            Expanded(child: Text(label, style: const TextStyle(fontSize: 16))),
+            Icon(Icons.chevron_right, color: Colors.grey.shade400),
+          ],
         ),
       ),
+    );
+  }
+}
+
+class _ThemeToggleItem extends StatelessWidget {
+  final bool isDark;
+  final ValueChanged<bool> onChanged;
+
+  const _ThemeToggleItem({required this.isDark, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(
+          isDark ? Icons.dark_mode : Icons.light_mode,
+          size: 20,
+          color: Colors.grey.shade600,
+        ),
+        const SizedBox(width: 12),
+        const Expanded(
+          child: Text('Dark Mode', style: TextStyle(fontSize: 16)),
+        ),
+        Switch.adaptive(value: isDark, onChanged: onChanged),
+      ],
     );
   }
 }

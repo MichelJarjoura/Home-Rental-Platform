@@ -1,12 +1,17 @@
 import 'package:airbnb_v1/bindings/main_binding.dart';
 import 'package:airbnb_v1/controllers/navbar_controller.dart';
+<<<<<<< HEAD
 import 'package:airbnb_v1/theme/app_theme.dart';
 import 'package:airbnb_v1/views/history_screen.dart';
+=======
+import 'package:airbnb_v1/controllers/property_controller';
+import 'package:airbnb_v1/controllers/wishlist_controller.dart';
+import 'package:airbnb_v1/views/auth/auth_screen.dart';
+import 'package:airbnb_v1/views/main_screen.dart';
+>>>>>>> booking-logic
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'views/explore_screen.dart';
-import 'views/wishlist_screen.dart';
-import 'views/profile_screen.dart';
+
 
 void main() {
   runApp(const MyApp());
@@ -24,6 +29,7 @@ class MyApp extends StatelessWidget {
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.light,
       debugShowCheckedModeBanner: false,
+<<<<<<< HEAD
       home: const MainScreen(),
     );
   }
@@ -75,6 +81,9 @@ class MainScreen extends StatelessWidget {
           ],
         ),
       ),
+=======
+      home: AuthScreen(),
+>>>>>>> booking-logic
     );
   }
 }

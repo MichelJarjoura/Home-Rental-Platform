@@ -32,22 +32,22 @@ class MainScreen extends StatelessWidget {
           type: BottomNavigationBarType.fixed,
           selectedItemColor: const Color(0xFFE11D48),
           unselectedItemColor: Colors.grey.shade600,
-          items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Explore'),
+          items: [
+            BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Explore'.tr),
             BottomNavigationBarItem(
               icon: Icon(Icons.favorite_border),
               activeIcon: Icon(Icons.favorite),
-              label: 'Wishlist',
+              label: 'Wishlist'.tr,
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.history_outlined),
               activeIcon: Icon(Icons.history),
-              label: 'History',
+              label: 'History'.tr,
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.person_outline),
               activeIcon: Icon(Icons.person),
-              label: 'Profile',
+              label: 'Profile'.tr,
             ),
           ],
         ),

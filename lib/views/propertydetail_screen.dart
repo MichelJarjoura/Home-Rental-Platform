@@ -165,14 +165,14 @@ class PropertydetailScreen extends StatelessWidget {
                           bookingController.confirmBooking(property);
 
                           Get.snackbar(
-                            'Reserved',
-                            'Your stay has been reserved successfully',
+                            'Reserved'.tr,
+                            'Your stay has been reserved successfully'.tr,
                             snackPosition: SnackPosition.BOTTOM,
                           );
                         }
                       : null,
-                  child: const Text(
-                    'Reserve',
+                  child:  Text(
+                    'Reserve'.tr,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -245,7 +245,7 @@ Widget _PriceSection(Property property) {
         '\$${property.price}',
         style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
       ),
-      const Text(' night'),
+       Text(' night'.tr),
     ],
   );
 }
@@ -253,14 +253,14 @@ Widget _PriceSection(Property property) {
 Widget _DescriptionSection() {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
-    children: const [
+    children:  [
       Text(
-        'About this place',
+        'About this place'.tr,
         style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
       ),
       SizedBox(height: 8),
       Text(
-        'A beautiful place to stay with great amenities and a comfortable atmosphere.',
+        'A beautiful place to stay with great amenities and a comfortable atmosphere.'.tr,
         style: TextStyle(height: 1.5),
       ),
     ],
@@ -281,8 +281,8 @@ Widget _BookingSection({
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Your trip',
+         Text(
+          'Your trip'.tr,
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 12),
@@ -308,7 +308,7 @@ Widget _BookingSection({
               final outDate = bookingController.checkOut.value;
               return Text(
                 inDate == null
-                    ? 'Add dates'
+                    ? 'Add dates'.tr
                     : '${inDate.toLocal().toString().split(' ')[0]} → '
                           '${outDate!.toLocal().toString().split(' ')[0]}',
               );
@@ -320,7 +320,7 @@ Widget _BookingSection({
           if (!bookingController.canBook) return const SizedBox();
           return Text(
             '${bookingController.nights} nights · '
-            'Total \$${bookingController.totalPrice(property.price)}',
+            'Total \$${bookingController.totalPrice(property.price)}'.tr,
             style: const TextStyle(fontWeight: FontWeight.w600),
           );
         }),

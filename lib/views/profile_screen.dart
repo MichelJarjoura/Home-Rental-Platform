@@ -21,7 +21,7 @@ class ProfileScreen extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               width: double.infinity,
               child: Text(
-                'Profile',
+                'Profile'.tr,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -85,22 +85,42 @@ class ProfileScreen extends StatelessWidget {
 
                   // Stats
                   Row(
-                    children: const [
+                    children:  [
                       Expanded(
-                        child: _StatCard(value: '12', label: 'Trips'),
+                        child: _StatCard(value: '12', label: 'Trips'.tr),
                       ),
                       SizedBox(width: 16),
                       Expanded(
-                        child: _StatCard(value: '8', label: 'Reviews'),
+                        child: _StatCard(value: '8', label: 'Reviews'.tr),
                       ),
                       SizedBox(width: 16),
                       Expanded(
-                        child: _StatCard(value: '5', label: 'Wishlists'),
+                        child: _StatCard(value: '5', label: 'Wishlists'.tr),
                       ),
                     ],
                   ),
 
                   const SizedBox(height: 24),
+                  ListTile(
+                      title: Text("language".tr),
+                        trailing: DropdownButton<Locale>(
+                         value: Get.locale,
+                         items: const [
+                   DropdownMenuItem(
+                         value: Locale('en'),
+                         child: Text("English"),
+                                    ),
+                   DropdownMenuItem(
+                         value: Locale('ar'),
+                        child: Text("العربية"),
+                                    ),
+                                     ],
+                        onChanged: (locale) {
+                        if (locale != null) Get.updateLocale(locale);
+                                             },
+                                              ),
+                                              ),
+
 
                   // Settings / Menu
                   _Card(
@@ -117,31 +137,31 @@ class ProfileScreen extends StatelessWidget {
 
                         _MenuItem(
                           icon: Icons.settings_outlined,
-                          label: 'Account Settings',
+                          label: 'Account Settings'.tr,
                           onTap: () {},
                         ),
                         const Divider(height: 1),
                         _MenuItem(
                           icon: Icons.notifications_outlined,
-                          label: 'Notifications',
+                          label: 'Notifications'.tr,
                           onTap: () {},
                         ),
                         const Divider(height: 1),
                         _MenuItem(
                           icon: Icons.credit_card_outlined,
-                          label: 'Payment Methods',
+                          label: 'Payment Methods'.tr,
                           onTap: () {},
                         ),
                         const Divider(height: 1),
                         _MenuItem(
                           icon: Icons.shield_outlined,
-                          label: 'Privacy & Safety',
+                          label: 'Privacy & Safety'.tr,
                           onTap: () {},
                         ),
                         const Divider(height: 1),
                         _MenuItem(
                           icon: Icons.help_outline,
-                          label: 'Help & Support',
+                          label: 'Help & Support'.tr,
                           onTap: () {},
                         ),
                       ],
@@ -155,14 +175,14 @@ class ProfileScreen extends StatelessWidget {
                     child: InkWell(
                       onTap: () {},
                       borderRadius: BorderRadius.circular(16),
-                      child: const Padding(
+                      child:  Padding(
                         padding: EdgeInsets.all(16),
                         child: Row(
                           children: [
                             Icon(Icons.logout, color: Color(0xFFE11D48)),
                             SizedBox(width: 12),
                             Text(
-                              'Log Out',
+                              'Log Out'.tr,
                               style: TextStyle(
                                 fontSize: 16,
                                 color: Color(0xFFE11D48),
@@ -295,8 +315,8 @@ class _ThemeToggleItem extends StatelessWidget {
           color: Colors.grey.shade600,
         ),
         const SizedBox(width: 12),
-        const Expanded(
-          child: Text('Dark Mode', style: TextStyle(fontSize: 16)),
+         Expanded(
+          child: Text('Dark Mode'.tr, style: TextStyle(fontSize: 16)),
         ),
         Switch.adaptive(value: isDark, onChanged: onChanged),
       ],

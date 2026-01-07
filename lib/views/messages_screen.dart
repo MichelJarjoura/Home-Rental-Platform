@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class MessagesScreen extends StatelessWidget {
   const MessagesScreen({super.key});
@@ -13,8 +14,8 @@ class MessagesScreen extends StatelessWidget {
               color: Colors.white,
               padding: const EdgeInsets.all(16),
               width: double.infinity,
-              child: const Text(
-                'Messages',
+              child:  Text(
+                'Messages'.tr,
                 style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
               ),
             ),
@@ -39,8 +40,8 @@ class MessagesScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      const Text(
-                        'No chats yet',
+                       Text(
+                        'No chats yet'.tr,
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
@@ -49,7 +50,7 @@ class MessagesScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Start chating and book your places to stay',
+                        'Start chating and book your places to stay'.tr,
                         style: TextStyle(
                           fontSize: 15,
                           color: Colors.grey.shade600,

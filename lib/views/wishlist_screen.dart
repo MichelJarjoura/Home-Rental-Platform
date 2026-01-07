@@ -21,8 +21,8 @@ class WishlistScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               width: double.infinity,
-              child: const Text(
-                'Wishlist',
+              child:  Text(
+                'Wishlist'.tr,
                 style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
               ),
             ),
@@ -80,14 +80,14 @@ class _EmptyWishlist extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'No wishlisted places yet',
+             Text(
+              'No wishlisted places yet'.tr,
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
-              'Start exploring and save your favorite places to stay',
+              'Start exploring and save your favorite places to stay'.tr,
               style: TextStyle(fontSize: 15, color: Colors.grey.shade600),
               textAlign: TextAlign.center,
             ),

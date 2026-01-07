@@ -9,10 +9,10 @@ class BookingHistoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Your Trips')),
+      appBar: AppBar(title:  Text('Your Trips'.tr)),
       body: Obx(() {
         if (bookingController.bookings.isEmpty) {
-          return const Center(child: Text('No trips yet'));
+          return  Center(child: Text('No trips yet'.tr));
         }
 
         return ListView(
@@ -20,12 +20,12 @@ class BookingHistoryScreen extends StatelessWidget {
           children: [
             _section(
               context: context,
-              title: 'Upcoming & Past Trips',
+              title: 'Upcoming & Past Trips'.tr,
               bookings: bookingController.confirmedBookings,
             ),
             _section(
               context: context,
-              title: 'Cancelled',
+              title: 'Cancelled'.tr,
               bookings: bookingController.declinedBookings,
             ),
           ],
@@ -97,15 +97,15 @@ class BookingHistoryScreen extends StatelessWidget {
                               );
                             }
                           },
-                          child: const Text('Edit'),
+                          child:  Text('Edit'.tr),
                         ),
                         TextButton(
                           onPressed: () {
                             Get.defaultDialog(
-                              title: 'Cancel booking?',
-                              middleText: 'This action cannot be undone',
-                              textConfirm: 'Yes, cancel',
-                              textCancel: 'No',
+                              title: 'Cancel booking?'.tr,
+                              middleText: 'This action cannot be undone'.tr,
+                              textConfirm: 'Yes, cancel'.tr,
+                              textCancel: 'No'.tr,
                               confirmTextColor: Colors.white,
                               onConfirm: () {
                                 bookingController.cancelBooking(booking);
@@ -113,8 +113,8 @@ class BookingHistoryScreen extends StatelessWidget {
                               },
                             );
                           },
-                          child: const Text(
-                            'Cancel',
+                          child:  Text(
+                            'Cancel'.tr,
                             style: TextStyle(color: Colors.red),
                           ),
                         ),

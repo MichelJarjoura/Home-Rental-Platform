@@ -25,7 +25,7 @@ class ExploreScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Where to?',
+                    'Where to?'.tr,
                     style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 16),
@@ -38,19 +38,19 @@ class ExploreScreen extends StatelessWidget {
                     child: Row(
                       children: [
                         FilterChip(
-                          label: 'Location',
+                          label: 'Location'.tr,
                           icon: Icons.location_on_outlined,
                           onTap: () => _locationSheet(context),
                         ),
                         const SizedBox(width: 12),
                         FilterChip(
-                          label: 'Price',
+                          label: 'Price'.tr,
                           icon: Icons.attach_money,
                           onTap: () => _priceSheet(context),
                         ),
                         const SizedBox(width: 12),
                         FilterChip(
-                          label: 'Guests',
+                          label: 'Guests'.tr,
                           icon: Icons.people_outline,
                           onTap: () => _guestsSheet(context),
                         ),
@@ -67,7 +67,7 @@ class ExploreScreen extends StatelessWidget {
                 final list = propertyController.filteredProperties;
 
                 if (list.isEmpty) {
-                  return const Center(child: Text("No properties found"));
+                  return  Center(child: Text('No properties found'.tr));
                 }
 
                 return ListView.builder(
@@ -92,7 +92,7 @@ class ExploreScreen extends StatelessWidget {
 void _locationSheet(BuildContext context) {
   final filter = Get.find<FilterController>();
 
-  final cities = ['Dubai', 'Damascus', 'Aleppo'];
+  final cities = ['Dubai'.tr, 'Damascus'.tr, 'Aleppo'.tr];
 
   showModalBottomSheet(
     context: context,
@@ -137,8 +137,8 @@ void _priceSheet(BuildContext context) {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // 🔹 TITLE
-            const Text(
-              'Price range',
+             Text(
+              'Price range'.tr,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
 
@@ -178,12 +178,12 @@ void _priceSheet(BuildContext context) {
                       filter.clearPrice();
                       Get.back();
                     },
-                    child: const Text('Cancel'),
+                    child:  Text('Cancel'.tr),
                   ),
                   Spacer(),
                   ElevatedButton(
                     onPressed: () => Get.back(),
-                    child: const Text('Apply'),
+                    child:  Text('Apply'.tr),
                   ),
                 ],
               ),
@@ -214,7 +214,7 @@ void _guestsSheet(BuildContext context) {
                 }
               },
             ),
-            Text('${filter.guests.value} Guests'),
+            Text('${filter.guests.value} Guests'.tr),
             IconButton(
               icon: const Icon(Icons.add),
               onPressed: () => filter.setGuests(filter.guests.value + 1),

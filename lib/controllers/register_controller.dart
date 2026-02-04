@@ -58,7 +58,7 @@ class RegisterController extends GetxController {
     isLoading.value = true;
 
     try {
-      UserModel user = UserModel(
+      RegisterModel user = RegisterModel(
         firstName: firstNameController.text,
         lastName: lastNameController.text,
         email: emailController.text.isEmpty ? null : emailController.text,

@@ -9,11 +9,10 @@ import '../controllers/booking_controller.dart';
 class MainBinding extends Bindings {
   @override
   void dependencies() {
-    Get.put(NavbarController(), permanent: true);
-    Get.put(ThemeController(), permanent: true);
-    Get.put(WishlistController(), permanent: true);
+    Get.lazyPut(()=>NavbarController());
     Get.lazyPut(() => FilterController(), fenix: true);
     Get.lazyPut(() => PropertyController(), fenix: true);
-    Get.lazyPut(() => BookingController(), fenix: true);
+    Get.put(WishlistController(),permanent: true);
+    Get.put(BookingController(),permanent: true);
   }
 }

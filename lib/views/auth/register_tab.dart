@@ -105,24 +105,6 @@ class RegisterTab extends StatelessWidget {
               );
             }),
             const SizedBox(height: 20),
-            // TextFormField(
-            //   onChanged: (value) {
-            //     formkey.currentState!.validate();
-            //   },
-            //   controller: controller.dateController,
-            //   keyboardType: TextInputType.emailAddress,
-            //   validator: FormBuilderValidators.required(
-            //     errorText: 'This must be a valid date yyyy-mm-dd.',
-            //     checkNullOrEmpty: true,
-            //   ), // Use the passed validator function
-            //   decoration: InputDecoration(
-            //     labelText: 'Date (yyyy-mm-dd)',
-            //     prefixIcon: Icon(
-            //       Icons.calendar_today_rounded,
-            //       color: Colors.grey,
-            //     ),
-            //   ),
-            // ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -191,7 +173,7 @@ class RegisterTab extends StatelessWidget {
               () => controller.isLoading.value
                   ? Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
-                    child: CircularProgressIndicator(color: const Color.fromARGB(255, 255, 0, 85),),
+                    child: CircularProgressIndicator(color: Color(0xFFE11D48),),
                   )
                   : ElevatedButton(
                       onPressed: controller.register,
@@ -199,7 +181,7 @@ class RegisterTab extends StatelessWidget {
                       
                       style: ElevatedButton.styleFrom(
                         foregroundColor: Colors.white,
-                        backgroundColor: const Color.fromARGB(255, 255, 64, 93),
+                        backgroundColor: Color(0xFFE11D48),
                         padding: const EdgeInsets.symmetric(vertical: 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),

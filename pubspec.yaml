@@ -38,9 +38,13 @@ dependencies:
   form_builder_validators: ^11.2.0
   image_picker: ^1.2.1
   dio: ^5.9.0
+  intl: ^0.20.2
+  table_calendar: ^3.2.0
 
 dev_dependencies:
+  flutter_launcher_icons: ^0.13.1
   flutter_test:
+
     sdk: flutter
 
   # The "flutter_lints" package below contains a set of recommended lints to
@@ -91,3 +95,7 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/logo_transperant_black.png"

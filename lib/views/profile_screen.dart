@@ -1,12 +1,26 @@
+import 'package:airbnb_v1/controllers/navbar_controller.dart';
+import 'package:airbnb_v1/controllers/user_controller.dart';
+import 'package:airbnb_v1/controllers/wishlist_controller.dart';
+import 'package:airbnb_v1/models/property.dart';
+import 'package:airbnb_v1/models/user_model.dart';
+import 'package:airbnb_v1/views/auth/auth_screen.dart';
+import 'package:airbnb_v1/views/main_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../controllers/appartment_controller.dart';
+import '../controllers/booking_controller.dart';
+import '../controllers/filter_controller.dart';
+import '../controllers/property_controller';
 import '../controllers/theme_controller.dart';
-
+String ?loggedToken;
+UserModel ?loggedUser;
+bool isHost=false;
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(ApartmentController());
     final ThemeController themeController = Get.find<ThemeController>();
     final theme = Theme.of(context);
 
@@ -40,35 +54,40 @@ class ProfileScreen extends StatelessWidget {
                         Container(
                           width: 64,
                           height: 64,
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: LinearGradient(
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: [Color(0xFFFB7185), Color(0xFFE11D48)],
                             ),
-                            borderRadius: BorderRadius.circular(32),
                           ),
-                          child: const Icon(
-                            Icons.person,
-                            color: Colors.white,
-                            size: 32,
+                          child: ClipOval(
+                            child: (loggedUser!.personalPhoto.trim().isNotEmpty)
+                                ? Image.network(
+                              loggedUser!.personalPhoto,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) {
+                                return const Icon(Icons.person, color: Colors.white, size: 32);
+                              },
+                            )
+                                : const Icon(Icons.person, color: Colors.white, size: 32),
                           ),
                         ),
+
                         const SizedBox(width: 16),
-                        const Expanded(
+                        Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Michel Jarjoura',
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                                '${loggedUser?.firstName ?? "Guest"} ${loggedUser?.lastName ?? ""}',
+                                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                               ),
-                              SizedBox(height: 4),
+
+                              const SizedBox(height: 4),
                               Text(
-                                'MichelJar@gmail.com',
+                                '${loggedUser?.phone}',
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: Colors.grey,
@@ -81,46 +100,27 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 16),
-
-                  // Stats
-                  Row(
-                    children:  [
-                      Expanded(
-                        child: _StatCard(value: '12', label: 'Trips'.tr),
-                      ),
-                      SizedBox(width: 16),
-                      Expanded(
-                        child: _StatCard(value: '8', label: 'Reviews'.tr),
-                      ),
-                      SizedBox(width: 16),
-                      Expanded(
-                        child: _StatCard(value: '5', label: 'Wishlists'.tr),
-                      ),
-                    ],
-                  ),
 
                   const SizedBox(height: 24),
                   ListTile(
-                      title: Text("language".tr),
-                        trailing: DropdownButton<Locale>(
-                         value: Get.locale,
-                         items: const [
-                   DropdownMenuItem(
-                         value: Locale('en'),
-                         child: Text("English"),
-                                    ),
-                   DropdownMenuItem(
-                         value: Locale('ar'),
-                        child: Text("العربية"),
-                                    ),
-                                     ],
-                        onChanged: (locale) {
+                    title: Text("language".tr),
+                    trailing: DropdownButton<Locale>(
+                      value: Get.locale,
+                      items: const [
+                        DropdownMenuItem(
+                          value: Locale('en'),
+                          child: Text("English"),
+                        ),
+                        DropdownMenuItem(
+                          value: Locale('ar'),
+                          child: Text("العربية"),
+                        ),
+                      ],
+                      onChanged: (locale) {
                         if (locale != null) Get.updateLocale(locale);
-                                             },
-                                              ),
-                                              ),
-
+                      },
+                    ),
+                  ),
 
                   // Settings / Menu
                   _Card(
@@ -134,36 +134,31 @@ class ProfileScreen extends StatelessWidget {
                           ),
                         ),
                         const Divider(height: 1),
+                        _MenuItem(
+                          icon: Icons.house_outlined,
+                          label: isHost?'Renting'.tr:'Hosting'.tr,
+                          onTap: () {
+                            print('h');
+                            print(loggedUser!.isApproved);
+                            print('h');
+                            if(loggedUser!.isApproved) {
+                              if (isHost) {
+                                isHost = !isHost;
+                                Get.back();
+                              }
+                              else {
+                                isHost = !isHost;
+                                Get.put(HostNavbarController());
+                                Get.to(HostMainScreen());
 
-                        _MenuItem(
-                          icon: Icons.settings_outlined,
-                          label: 'Account Settings'.tr,
-                          onTap: () {},
+                              }
+                            }
+                            else{
+                              Get.snackbar("Wait Approving", "Your Account has not been approved yet");
+                            }
+                          },
                         ),
-                        const Divider(height: 1),
-                        _MenuItem(
-                          icon: Icons.notifications_outlined,
-                          label: 'Notifications'.tr,
-                          onTap: () {},
-                        ),
-                        const Divider(height: 1),
-                        _MenuItem(
-                          icon: Icons.credit_card_outlined,
-                          label: 'Payment Methods'.tr,
-                          onTap: () {},
-                        ),
-                        const Divider(height: 1),
-                        _MenuItem(
-                          icon: Icons.shield_outlined,
-                          label: 'Privacy & Safety'.tr,
-                          onTap: () {},
-                        ),
-                        const Divider(height: 1),
-                        _MenuItem(
-                          icon: Icons.help_outline,
-                          label: 'Help & Support'.tr,
-                          onTap: () {},
-                        ),
+
                       ],
                     ),
                   ),
@@ -173,9 +168,20 @@ class ProfileScreen extends StatelessWidget {
                   // Logout
                   _Card(
                     child: InkWell(
-                      onTap: () {},
+                      onTap: () {
+                        loggedUser=null;
+                        loggedToken=null;
+                        isHost=false;
+                        Get.updateLocale(Locale('en'));
+                        Get.offAll(()=>AuthScreen());
+                        Get.delete<WishlistController>();
+                        Get.delete<NavbarController>();
+                        Get.delete<FilterController>();
+                        Get.delete<PropertyController>();
+                        Get.delete<BookingController>();
+                      },
                       borderRadius: BorderRadius.circular(16),
-                      child:  Padding(
+                      child: Padding(
                         padding: EdgeInsets.all(16),
                         child: Row(
                           children: [
@@ -315,9 +321,7 @@ class _ThemeToggleItem extends StatelessWidget {
           color: Colors.grey.shade600,
         ),
         const SizedBox(width: 12),
-         Expanded(
-          child: Text('Dark Mode'.tr, style: TextStyle(fontSize: 16)),
-        ),
+        Expanded(child: Text('Dark Mode'.tr, style: TextStyle(fontSize: 16))),
         Switch.adaptive(value: isDark, onChanged: onChanged),
       ],
     );

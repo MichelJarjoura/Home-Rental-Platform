@@ -30,29 +30,35 @@ class PropertyController extends GetxController {
 
   // 🔹 Load properties (replace with API later)
   void loadProperties() {
-    allProperties.assignAll(properties); // from your mock list
+
+    allProperties.assignAll(propertiesss);
+    print("asdfasdfdsfsdafdsf");
+     for (var p in allProperties) {
+       print("ID: ${p.id} | Title: ${p.title} | Price: ${p.price}");
+     }
+
   }
 
   // 🔹 Core filtering logic
   void applyFilters() {
     final city = filterController.selectedCity.value;
-    final minPrice = filterController.minPrice.value;
-    final maxPrice = filterController.maxPrice.value;
-    final guests = filterController.guests.value;
+        final minPrice = filterController.minPrice.value;
+        final maxPrice = filterController.maxPrice.value;
+        final guests = filterController.guests.value;
 
-    filteredProperties.assignAll(
-      allProperties.where((property) {
-        final cityMatch =
-            city.isEmpty || property.location.toLowerCase() == city.toLowerCase();
+        filteredProperties.assignAll(
+          allProperties.where((property) {
+            final cityMatch =
+                city.isEmpty || property.location.toLowerCase() == city.toLowerCase();
 
-        final priceMatch =
-            property.price >= minPrice && property.price <= maxPrice;
+            final priceMatch =
+                property.price >= minPrice && property.price <= maxPrice;
 
-        final guestsMatch = property.guests >= guests;
+            final guestsMatch = property.guests >= guests;
 
-        return cityMatch && priceMatch && guestsMatch;
-      }).toList(),
-    );
+            return cityMatch && priceMatch && guestsMatch;
+          }).toList(),
+        );
   }
 
   // 🔹 For backend integration later

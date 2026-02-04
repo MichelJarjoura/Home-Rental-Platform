@@ -29,10 +29,9 @@ class WishlistScreen extends StatelessWidget {
             // Content
             Expanded(
               child: Obx(() {
-                final wishlistedProperties = properties
+                final wishlistedProperties = propertiesss
                     .where((p) => wishlistController.wishlist.contains(p.id))
                     .toList();
-
                 if (wishlistedProperties.isEmpty) {
                   return _EmptyWishlist();
                 }
@@ -41,6 +40,8 @@ class WishlistScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   itemCount: wishlistController.wishlist.length,
                   itemBuilder: (context, index) {
+                    print(index);
+                    print(wishlistedProperties.length);
                     final property = wishlistedProperties[index];
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 24),

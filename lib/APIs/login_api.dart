@@ -17,6 +17,7 @@ class LoginApi {
       "phone": phone,
       "password": password,
     });
+    print(phone);
     return await dio.post("http://127.0.0.1:8000/api/login",data: formData);
   }
 }

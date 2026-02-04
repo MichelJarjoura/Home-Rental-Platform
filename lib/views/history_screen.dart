@@ -2,6 +2,7 @@ import 'package:airbnb_v1/models/booking.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/booking_controller.dart';
+import '../widgets/booking_calendar.dart';
 
 class BookingHistoryScreen extends StatelessWidget {
   final bookingController = Get.find<BookingController>();
@@ -10,7 +11,7 @@ class BookingHistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title:  Text('Your Trips'.tr)),
-      body: Obx(() {
+      body: RefreshIndicator(child: Obx(() {
         if (bookingController.bookings.isEmpty) {
           return  Center(child: Text('No trips yet'.tr));
         }
@@ -28,9 +29,16 @@ class BookingHistoryScreen extends StatelessWidget {
               title: 'Cancelled'.tr,
               bookings: bookingController.declinedBookings,
             ),
+            _section(
+              context: context,
+              title: 'Pending'.tr,
+              bookings: bookingController.pendingBookings,
+            ),
           ],
         );
-      }),
+      }), onRefresh: () async {
+    await bookingController.fetchBookings(); // 👈 your refresh logic
+    }),
     );
   }
 
@@ -70,32 +78,31 @@ class BookingHistoryScreen extends StatelessWidget {
                     ),
                   ),
 
-                  if (booking.status == BookingStatus.confirmed) ...[
+                  if ( booking.status == BookingStatus.pending) ...[
                     const Divider(),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         TextButton(
                           onPressed: () async {
-                            final picked = await showDateRangePicker(
-                              context: context,
-                              firstDate: DateTime.now(),
-                              lastDate: DateTime.now().add(
-                                const Duration(days: 365),
+                            Get.bottomSheet(
+                              Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: const BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                                ),
+                                child: BookingCalendar(
+                                  property: booking.property,
+                                  onRangeSelected: (range) {
+                                    // 👈 save to your controller exactly like you wanted
+                                   bookingController.editBooking(booking, range.start, range.end);
+                                    print("Saved Start: ${range.start}, End: ${range.end}");
+                                  },
+                                ),
                               ),
-                              initialDateRange: DateTimeRange(
-                                start: booking.checkIn,
-                                end: booking.checkOut,
-                              ),
+                              isScrollControlled: true,
                             );
-
-                            if (picked != null) {
-                              bookingController.editBooking(
-                                booking,
-                                picked.start,
-                                picked.end,
-                              );
-                            }
                           },
                           child:  Text('Edit'.tr),
                         ),

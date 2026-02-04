@@ -1,9 +1,12 @@
+import 'package:airbnb_v1/APIs/rating_api.dart';
+import 'package:airbnb_v1/controllers/BackendRatingController.dart';
 import 'package:airbnb_v1/controllers/booking_controller.dart';
 import 'package:airbnb_v1/controllers/propertydetails_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../models/property.dart';
 import '../controllers/wishlist_controller.dart';
+import '../widgets/booking_calendar.dart';
 
 class PropertydetailScreen extends StatelessWidget {
   final Property property;
@@ -13,9 +16,11 @@ class PropertydetailScreen extends StatelessWidget {
   final bookingController = Get.find<BookingController>();
   final propDetailcontroller = Get.find<PropertyDetailController>();
   final wishlistController = Get.find<WishlistController>();
+  final RatingController controller = Get.put(RatingController());
 
   @override
   Widget build(BuildContext context) {
+    int userRating=0;
     return Scaffold(
       backgroundColor: Colors.white,
       body: Stack(
@@ -37,7 +42,7 @@ class PropertydetailScreen extends StatelessWidget {
                         itemCount: property.images.length,
                         onPageChanged: propDetailcontroller.onImageChanged,
                         itemBuilder: (context, index) {
-                          return Image.asset(
+                          return Image.network(
                             property.images[index],
                             width: double.infinity,
                             fit: BoxFit.cover,
@@ -71,6 +76,26 @@ class PropertydetailScreen extends StatelessWidget {
                                 wishlistController.toggleWishlist(property.id),
                           );
                         }),
+                      ),Positioned(
+                        top: 40,
+                        right: 90,
+                        child: Obx(() => Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: List.generate(5, (index) {
+                            return GestureDetector(
+                              onTap: () => controller.updateRating(index + 1),
+                              child: Icon(
+                                index < controller.rating.value
+                                    ? Icons.star
+                                    : Icons.star_border,
+                                color: Colors.amber,
+                                size: 40,
+                              ),
+                            );
+                          }),
+                        ))
+
+
                       ),
 
                       /// DOTS
@@ -121,7 +146,7 @@ class PropertydetailScreen extends StatelessWidget {
                       const Divider(height: 32),
                       _PriceSection(property),
                       const Divider(height: 32),
-                      _DescriptionSection(),
+                      _DescriptionSection(property.description),
                       const Divider(height: 32),
                       _BookingSection(
                         property: property,
@@ -163,7 +188,10 @@ class PropertydetailScreen extends StatelessWidget {
                   onPressed: bookingController.canBook
                       ? () {
                           bookingController.confirmBooking(property);
-
+                           print(property.id);
+                           print(controller.rating.value);
+                           Backendratingcontroller back=Get.put(Backendratingcontroller());
+                           back.submitRating(id: property.id.toString(), rating: controller.rating.value.toString());
                           Get.snackbar(
                             'Reserved'.tr,
                             'Your stay has been reserved successfully'.tr,
@@ -250,7 +278,7 @@ Widget _PriceSection(Property property) {
   );
 }
 
-Widget _DescriptionSection() {
+Widget _DescriptionSection(String d) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children:  [
@@ -260,7 +288,7 @@ Widget _DescriptionSection() {
       ),
       SizedBox(height: 8),
       Text(
-        'A beautiful place to stay with great amenities and a comfortable atmosphere.'.tr,
+        d,
         style: TextStyle(height: 1.5),
       ),
     ],
@@ -288,15 +316,27 @@ Widget _BookingSection({
         const SizedBox(height: 12),
         InkWell(
           onTap: () async {
-            final range = await showDateRangePicker(
-              context: context,
-              firstDate: DateTime.now(),
-              lastDate: DateTime.now().add(const Duration(days: 365)),
+
+            Get.bottomSheet(
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                ),
+                child: BookingCalendar(
+                  property: property,
+                  onRangeSelected: (range) {
+                    // 👈 save to your controller exactly like you wanted
+                    bookingController.setDates(range.start, range.end);
+                    print("Saved Start: ${range.start}, End: ${range.end}");
+                  },
+                ),
+              ),
+              isScrollControlled: true,
             );
-            if (range != null) {
-              bookingController.setDates(range.start, range.end);
-            }
-          },
+          }
+          ,
           child: Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
@@ -327,4 +367,39 @@ Widget _BookingSection({
       ],
     ),
   );
+}
+
+class RatingController extends GetxController {
+  // Observable variable to store the rating
+  var rating = 0.obs;
+
+  void updateRating(int value) {
+    rating.value = value;
+  }
+}
+
+class GetxRatingBar extends StatelessWidget {
+  final RatingController controller = Get.put(RatingController());
+  final int maxStars;
+
+  GetxRatingBar({super.key, this.maxStars = 5});
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: List.generate(5, (index) {
+        return GestureDetector(
+          onTap: () => controller.updateRating(index + 1),
+          child: Icon(
+            index < controller.rating.value
+                ? Icons.star
+                : Icons.star_border,
+            color: Colors.amber,
+            size: 40,
+          ),
+        );
+      }),
+    ));
+  }
 }

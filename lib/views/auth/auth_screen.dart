@@ -1,6 +1,7 @@
 import 'package:airbnb_v1/views/auth/login_tab.dart';
 import 'package:airbnb_v1/views/auth/register_tab.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 
 class AuthScreen extends StatelessWidget {
@@ -22,7 +23,7 @@ class AuthScreen extends StatelessWidget {
                   centerTitle: true,
                   background: Container(
                     decoration: const BoxDecoration(
-                      color: Color.fromARGB(255, 255, 64, 93),
+                      color: Color(0xFFE11D48),
                     
                     ),
                     child: Padding(
@@ -39,7 +40,7 @@ class AuthScreen extends StatelessWidget {
                     //
                   ),
                 ),
-                bottom: const TabBar(
+                bottom: TabBar(
                   indicatorColor: Colors.white,
                   indicatorWeight: 4.0,
                   labelStyle: TextStyle(
@@ -48,8 +49,8 @@ class AuthScreen extends StatelessWidget {
                     color: Colors.white
                   ),
                   tabs: [
-                    Tab(text: 'LOGIN',),
-                    Tab(text: 'REGISTER'),
+                    Tab(text: 'LOGIN'.tr,),
+                    Tab(text: 'REGISTER'.tr),
                   ],
                 ),
               ),

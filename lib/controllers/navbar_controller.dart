@@ -19,3 +19,16 @@ class NavbarController extends GetxController {
     currentIndex.value = index;
   }
 }
+class HostNavbarController extends GetxController {
+  final RxInt currentIndex = 0.obs;
+
+  final List<Widget> screens = [
+    ExploreScreen(),
+    WishlistScreen(),
+    ProfileScreen(),
+  ];
+
+  void changeIndex(int index) {
+    currentIndex.value = index;
+  }
+}

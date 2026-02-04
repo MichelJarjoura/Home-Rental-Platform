@@ -1,8 +1,9 @@
-import 'package:airbnb_v1/controllers/propertydetails_controller.dart';
+
 import 'package:airbnb_v1/controllers/wishlist_controller.dart';
 import 'package:airbnb_v1/views/propertydetail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../controllers/propertydetails_controller.dart';
 import '../models/property.dart';
 
 class PropertyCard extends StatelessWidget {
@@ -49,7 +50,7 @@ class PropertyCard extends StatelessWidget {
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(16),
                   ),
-                  child: Image.asset(
+                  child: Image.network(
                     property.images[0],
                     height: 240,
                     width: double.infinity,

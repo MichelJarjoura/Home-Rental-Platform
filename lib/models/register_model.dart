@@ -1,4 +1,4 @@
-class UserModel {
+class RegisterModel {
   String firstName;
   String lastName;
   String? email;
@@ -7,7 +7,7 @@ class UserModel {
   String password;
   
 
-  UserModel({
+  RegisterModel({
     required this.firstName,
     required this.lastName,
     this.email,

@@ -1,4 +1,8 @@
+import 'package:airbnb_v1/controllers/appartment_controller.dart';
+import 'package:airbnb_v1/controllers/booking_controller.dart';
 import 'package:airbnb_v1/controllers/property_controller';
+import 'package:airbnb_v1/controllers/wishlist_controller.dart';
+import 'package:airbnb_v1/models/property.dart';
 import 'package:airbnb_v1/widgets/filter_chip.dart';
 import 'package:flutter/material.dart' hide FilterChip;
 import 'package:get/get.dart';
@@ -12,6 +16,9 @@ class ExploreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final propertyController = Get.find<PropertyController>();
+    final apartmentController = Get.find<ApartmentController>();
+    Get.put(FilterController());
+
     final theme = Theme.of(context);
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -29,8 +36,7 @@ class ExploreScreen extends StatelessWidget {
                     style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 16),
-                  Searchbar(),
-                  const SizedBox(height: 16),
+
 
                   // FILTER CHIPS
                   SingleChildScrollView(
@@ -49,11 +55,7 @@ class ExploreScreen extends StatelessWidget {
                           onTap: () => _priceSheet(context),
                         ),
                         const SizedBox(width: 12),
-                        FilterChip(
-                          label: 'Guests'.tr,
-                          icon: Icons.people_outline,
-                          onTap: () => _guestsSheet(context),
-                        ),
+
                       ],
                     ),
                   ),
@@ -63,22 +65,32 @@ class ExploreScreen extends StatelessWidget {
 
             // PROPERTY LIST
             Expanded(
-              child: Obx(() {
-                final list = propertyController.filteredProperties;
+              child: RefreshIndicator(
+                child: Obx(() {
+                  final list = propertyController.filteredProperties;
 
-                if (list.isEmpty) {
-                  return  Center(child: Text('No properties found'.tr));
-                }
+                  if (list.isEmpty) {
+                    return Center(child: Text('No properties found'.tr));
+                  }
 
-                return ListView.builder(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: list.length,
-                  itemBuilder: (_, i) => Padding(
-                    padding: const EdgeInsets.only(bottom: 24),
-                    child: PropertyCard(property: list[i]),
-                  ),
-                );
-              }),
+                  return ListView.builder(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: list.length,
+                    itemBuilder: (_, i) => Padding(
+                      padding: const EdgeInsets.only(bottom: 24),
+                      child: PropertyCard(property: list[i]),
+                    ),
+                  );
+                }),
+                onRefresh: () async {
+
+                  apartmentController.fetchApartments();
+                  print(propertiesss.length);
+                  Get.put(WishlistController());
+                  Get.put(BookingController());
+                  propertyController.onInit();
+                },
+              ),
             ),
           ],
         ),
@@ -92,7 +104,7 @@ class ExploreScreen extends StatelessWidget {
 void _locationSheet(BuildContext context) {
   final filter = Get.find<FilterController>();
 
-  final cities = ['Dubai'.tr, 'Damascus'.tr, 'Aleppo'.tr];
+  final cities = ['Damascus','Aleppo','Homs','Latakia'];
 
   showModalBottomSheet(
     context: context,
@@ -137,7 +149,7 @@ void _priceSheet(BuildContext context) {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // 🔹 TITLE
-             Text(
+            Text(
               'Price range'.tr,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
@@ -178,12 +190,12 @@ void _priceSheet(BuildContext context) {
                       filter.clearPrice();
                       Get.back();
                     },
-                    child:  Text('Cancel'.tr),
+                    child: Text('Cancel'.tr),
                   ),
                   Spacer(),
                   ElevatedButton(
                     onPressed: () => Get.back(),
-                    child:  Text('Apply'.tr),
+                    child: Text('Apply'.tr),
                   ),
                 ],
               ),

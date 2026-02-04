@@ -64,7 +64,7 @@ class LoginTab extends StatelessWidget {
                   formkey.currentState!.validate();
                 },
                 controller: controller.passwordController,
-                validator: FormBuilderValidators.password(),
+                validator: FormBuilderValidators.required(),
                 obscureText: !co.isPasswordVisible.value,
                 decoration: InputDecoration(
                   labelText: 'Password',
@@ -112,12 +112,7 @@ class LoginTab extends StatelessWidget {
                       onPressed: controller.login,
                       style: ElevatedButton.styleFrom(
                         foregroundColor: Colors.white,
-                        backgroundColor: const Color.fromARGB(
-                          255,
-                          247,
-                          42,
-                          100,
-                        ),
+                        backgroundColor: Color(0xFFE11D48),
                         padding: const EdgeInsets.symmetric(vertical: 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),

@@ -1,4 +1,4 @@
-import 'package:airbnb_v1/controllers/property_controller';
+import 'package:airbnb_v1/controllers/property_controller.dart';
 import 'package:airbnb_v1/controllers/theme_controller.dart';
 import 'package:get/get.dart';
 import '../controllers/navbar_controller.dart';

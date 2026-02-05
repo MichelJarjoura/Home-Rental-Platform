@@ -16,174 +16,180 @@ class PropertydetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: Stack(
-        children: [
-          SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: 140),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                /// IMAGE SLIDER
-                SizedBox(
-                  height: 320,
-                  child: Stack(
-                    children: [
-                      PageView.builder(
-                        physics: const BouncingScrollPhysics(
-                          parent: PageScrollPhysics(),
+      backgroundColor: theme.scaffoldBackgroundColor,
+      body: SafeArea(
+        child: Stack(
+          children: [
+            SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: 140),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  /// IMAGE SLIDER
+                  SizedBox(
+                    height: 320,
+                    child: Stack(
+                      children: [
+                        PageView.builder(
+                          physics: const BouncingScrollPhysics(
+                            parent: PageScrollPhysics(),
+                          ),
+                          itemCount: property.images.length,
+                          onPageChanged: propDetailcontroller.onImageChanged,
+                          itemBuilder: (context, index) {
+                            return Image.asset(
+                              property.images[index],
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            );
+                          },
                         ),
-                        itemCount: property.images.length,
-                        onPageChanged: propDetailcontroller.onImageChanged,
-                        itemBuilder: (context, index) {
-                          return Image.asset(
-                            property.images[index],
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                          );
-                        },
-                      ),
 
-                      /// BACK
-                      Positioned(
-                        top: 40,
-                        left: 16,
-                        child: _circleButton(
-                          icon: Icons.arrow_back,
-                          onTap: () => Get.back(),
+                        /// BACK
+                        Positioned(
+                          top: 40,
+                          left: 16,
+                          child: _circleButton(
+                            icon: Icons.arrow_back,
+                            onTap: () => Get.back(),
+                          ),
                         ),
-                      ),
 
-                      /// WISHLIST
-                      Positioned(
-                        top: 40,
-                        right: 16,
-                        child: Obx(() {
-                          final isWishlisted = wishlistController.wishlist
-                              .contains(property.id);
-                          return _circleButton(
-                            icon: isWishlisted
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            color: isWishlisted ? Colors.red : Colors.black,
-                            onTap: () =>
-                                wishlistController.toggleWishlist(property.id),
-                          );
-                        }),
-                      ),
+                        /// WISHLIST
+                        Positioned(
+                          top: 40,
+                          right: 16,
+                          child: Obx(() {
+                            final isWishlisted = wishlistController.wishlist
+                                .contains(property.id);
+                            return _circleButton(
+                              icon: isWishlisted
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              color: isWishlisted ? Colors.red : Colors.black,
+                              onTap: () => wishlistController.toggleWishlist(
+                                property.id,
+                              ),
+                            );
+                          }),
+                        ),
 
-                      /// DOTS
-                      Positioned(
-                        bottom: 12,
-                        left: 0,
-                        right: 0,
-                        child: Obx(() {
-                          return Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: List.generate(
-                              property.images.length,
-                              (index) => Container(
-                                margin: const EdgeInsets.symmetric(
-                                  horizontal: 4,
-                                ),
-                                width:
-                                    propDetailcontroller.currentImage.value ==
-                                        index
-                                    ? 10
-                                    : 6,
-                                height: 6,
-                                decoration: BoxDecoration(
-                                  color:
+                        /// DOTS
+                        Positioned(
+                          bottom: 12,
+                          left: 0,
+                          right: 0,
+                          child: Obx(() {
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: List.generate(
+                                property.images.length,
+                                (index) => Container(
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                  ),
+                                  width:
                                       propDetailcontroller.currentImage.value ==
                                           index
-                                      ? Colors.white
-                                      : Colors.white54,
-                                  borderRadius: BorderRadius.circular(10),
+                                      ? 10
+                                      : 6,
+                                  height: 6,
+                                  decoration: BoxDecoration(
+                                    color:
+                                        propDetailcontroller
+                                                .currentImage
+                                                .value ==
+                                            index
+                                        ? Colors.white
+                                        : Colors.white54,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
                                 ),
                               ),
-                            ),
-                          );
-                        }),
-                      ),
-                    ],
+                            );
+                          }),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
 
-                /// CONTENT
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 16),
-                      _TitleSection(property),
-                      const Divider(height: 32),
-                      _PriceSection(property),
-                      const Divider(height: 32),
-                      _DescriptionSection(),
-                      const Divider(height: 32),
-                      _BookingSection(
-                        property: property,
-                        bookingController: bookingController,
-                        context: context,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          /// BOTTOM BAR
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.08),
-                    blurRadius: 12,
+                  /// CONTENT
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 16),
+                        _TitleSection(property),
+                        const Divider(height: 32),
+                        _PriceSection(property),
+                        const Divider(height: 32),
+                        _DescriptionSection(),
+                        const Divider(height: 32),
+                        _BookingSection(
+                          property: property,
+                          bookingController: bookingController,
+                          context: context,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
-              child: Obx(() {
-                return ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFE11D48),
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                  ),
-                  onPressed: bookingController.canBook
-                      ? () {
-                          bookingController.confirmBooking(property);
-
-                          Get.snackbar(
-                            'Reserved',
-                            'Your stay has been reserved successfully',
-                            snackPosition: SnackPosition.BOTTOM,
-                          );
-                        }
-                      : null,
-                  child: const Text(
-                    'Reserve',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
-                );
-              }),
             ),
-          ),
-        ],
+
+            /// BOTTOM BAR
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: theme.cardColor,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.08),
+                      blurRadius: 12,
+                    ),
+                  ],
+                ),
+                child: Obx(() {
+                  return ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFE11D48),
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    onPressed: bookingController.canBook
+                        ? () {
+                            bookingController.confirmBooking(property);
+
+                            Get.snackbar(
+                              'Reserved',
+                              'Your stay has been reserved successfully',
+                              snackPosition: SnackPosition.BOTTOM,
+                            );
+                          }
+                        : null,
+                    child: const Text(
+                      'Reserve',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

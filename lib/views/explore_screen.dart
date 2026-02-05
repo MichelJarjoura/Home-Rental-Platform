@@ -1,4 +1,4 @@
-import 'package:airbnb_v1/controllers/property_controller';
+import 'package:airbnb_v1/controllers/property_controller.dart';
 import 'package:airbnb_v1/widgets/filter_chip.dart';
 import 'package:flutter/material.dart' hide FilterChip;
 import 'package:get/get.dart';
@@ -97,28 +97,30 @@ void _locationSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
     builder: (_) => Obx(
-      () => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: cities.map((city) {
-          final isSelected = filter.selectedCity.value == city;
+      () => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: cities.map((city) {
+            final isSelected = filter.selectedCity.value == city;
 
-          return ListTile(
-            title: Text(
-              city,
-              style: TextStyle(
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                color: isSelected ? const Color(0xFFE11D48) : Colors.black,
+            return ListTile(
+              title: Text(
+                city,
+                style: TextStyle(
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                  color: isSelected ? const Color(0xFFE11D48) : Colors.black,
+                ),
               ),
-            ),
-            trailing: isSelected
-                ? const Icon(Icons.check, color: Color(0xFFE11D48))
-                : null,
-            onTap: () {
-              filter.toggleCity(city);
-              Get.back();
-            },
-          );
-        }).toList(),
+              trailing: isSelected
+                  ? const Icon(Icons.check, color: Color(0xFFE11D48))
+                  : null,
+              onTap: () {
+                filter.toggleCity(city);
+                Get.back();
+              },
+            );
+          }).toList(),
+        ),
       ),
     ),
   );
@@ -129,66 +131,71 @@ void _priceSheet(BuildContext context) {
 
   showModalBottomSheet(
     context: context,
-    builder: (_) => Padding(
-      padding: const EdgeInsets.all(16),
-      child: Obx(
-        () => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // 🔹 TITLE
-            const Text(
-              'Price range',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-            ),
-
-            const SizedBox(height: 12),
-
-            // 🔹 PRICE NUMBERS
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('\$${filter.minPrice.value.toInt()}'),
-                Text('\$${filter.maxPrice.value.toInt()}'),
-              ],
-            ),
-
-            // 🔹 SLIDER
-            RangeSlider(
-              values: RangeValues(filter.minPrice.value, filter.maxPrice.value),
-              min: 0,
-              max: 1000,
-              divisions: 100,
-              labels: RangeLabels(
-                '\$${filter.minPrice.value.toInt()}',
-                '\$${filter.maxPrice.value.toInt()}',
+    builder: (_) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Obx(
+          () => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // TITLE
+              const Text(
+                'Price range',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
-              onChanged: (v) => filter.setPriceRange(v.start, v.end),
-            ),
 
-            const SizedBox(height: 16),
+              const SizedBox(height: 12),
 
-            // 🔹 APPLY BUTTON
-            SizedBox(
-              width: double.infinity,
-              child: Row(
+              // PRICE NUMBERS
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      filter.clearPrice();
-                      Get.back();
-                    },
-                    child: const Text('Cancel'),
-                  ),
-                  Spacer(),
-                  ElevatedButton(
-                    onPressed: () => Get.back(),
-                    child: const Text('Apply'),
-                  ),
+                  Text('\$${filter.minPrice.value.toInt()}'),
+                  Text('\$${filter.maxPrice.value.toInt()}'),
                 ],
               ),
-            ),
-          ],
+
+              // SLIDER
+              RangeSlider(
+                values: RangeValues(
+                  filter.minPrice.value,
+                  filter.maxPrice.value,
+                ),
+                min: 0,
+                max: 1000,
+                divisions: 100,
+                labels: RangeLabels(
+                  '\$${filter.minPrice.value.toInt()}',
+                  '\$${filter.maxPrice.value.toInt()}',
+                ),
+                onChanged: (v) => filter.setPriceRange(v.start, v.end),
+              ),
+
+              const SizedBox(height: 16),
+
+              // APPLY BUTTON
+              SizedBox(
+                width: double.infinity,
+                child: Row(
+                  children: [
+                    ElevatedButton(
+                      onPressed: () {
+                        filter.clearPrice();
+                        Get.back();
+                      },
+                      child: const Text('Cancel'),
+                    ),
+                    Spacer(),
+                    ElevatedButton(
+                      onPressed: () => Get.back(),
+                      child: const Text('Apply'),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     ),
@@ -201,25 +208,27 @@ void _guestsSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
     builder: (_) => Obx(
-      () => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            IconButton(
-              icon: const Icon(Icons.remove),
-              onPressed: () {
-                if (filter.guests.value > 1) {
-                  filter.setGuests(filter.guests.value - 1);
-                }
-              },
-            ),
-            Text('${filter.guests.value} Guests'),
-            IconButton(
-              icon: const Icon(Icons.add),
-              onPressed: () => filter.setGuests(filter.guests.value + 1),
-            ),
-          ],
+      () => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              IconButton(
+                icon: const Icon(Icons.remove),
+                onPressed: () {
+                  if (filter.guests.value > 1) {
+                    filter.setGuests(filter.guests.value - 1);
+                  }
+                },
+              ),
+              Text('${filter.guests.value} Guests'),
+              IconButton(
+                icon: const Icon(Icons.add),
+                onPressed: () => filter.setGuests(filter.guests.value + 1),
+              ),
+            ],
+          ),
         ),
       ),
     ),

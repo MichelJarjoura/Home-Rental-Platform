@@ -1,4 +1,4 @@
-import 'package:airbnb_v1/controllers/property_controller.dart';
+import 'package:airbnb_v1/controllers/property_controller';
 import 'package:airbnb_v1/widgets/filter_chip.dart';
 import 'package:flutter/material.dart' hide FilterChip;
 import 'package:get/get.dart';
@@ -12,6 +12,9 @@ class ExploreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final propertyController = Get.find<PropertyController>();
+    final apartmentController = Get.find<ApartmentController>();
+    Get.put(FilterController());
+
     final theme = Theme.of(context);
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -25,11 +28,9 @@ class ExploreScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Where to?',
+                    'Where to?'.tr,
                     style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
                   ),
-                  const SizedBox(height: 16),
-                  Searchbar(),
                   const SizedBox(height: 16),
 
                   // FILTER CHIPS
@@ -38,22 +39,17 @@ class ExploreScreen extends StatelessWidget {
                     child: Row(
                       children: [
                         FilterChip(
-                          label: 'Location',
+                          label: 'Location'.tr,
                           icon: Icons.location_on_outlined,
                           onTap: () => _locationSheet(context),
                         ),
                         const SizedBox(width: 12),
                         FilterChip(
-                          label: 'Price',
+                          label: 'Price'.tr,
                           icon: Icons.attach_money,
                           onTap: () => _priceSheet(context),
                         ),
                         const SizedBox(width: 12),
-                        FilterChip(
-                          label: 'Guests',
-                          icon: Icons.people_outline,
-                          onTap: () => _guestsSheet(context),
-                        ),
                       ],
                     ),
                   ),
@@ -63,22 +59,31 @@ class ExploreScreen extends StatelessWidget {
 
             // PROPERTY LIST
             Expanded(
-              child: Obx(() {
-                final list = propertyController.filteredProperties;
+              child: RefreshIndicator(
+                child: Obx(() {
+                  final list = propertyController.filteredProperties;
 
-                if (list.isEmpty) {
-                  return const Center(child: Text("No properties found"));
-                }
+                  if (list.isEmpty) {
+                    return Center(child: Text('No properties found'.tr));
+                  }
 
-                return ListView.builder(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: list.length,
-                  itemBuilder: (_, i) => Padding(
-                    padding: const EdgeInsets.only(bottom: 24),
-                    child: PropertyCard(property: list[i]),
-                  ),
-                );
-              }),
+                  return ListView.builder(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: list.length,
+                    itemBuilder: (_, i) => Padding(
+                      padding: const EdgeInsets.only(bottom: 24),
+                      child: PropertyCard(property: list[i]),
+                    ),
+                  );
+                }),
+                onRefresh: () async {
+                  apartmentController.fetchApartments();
+                  print(propertiesss.length);
+                  Get.put(WishlistController());
+                  Get.put(BookingController());
+                  propertyController.onInit();
+                },
+              ),
             ),
           ],
         ),
@@ -92,7 +97,7 @@ class ExploreScreen extends StatelessWidget {
 void _locationSheet(BuildContext context) {
   final filter = Get.find<FilterController>();
 
-  final cities = ['Dubai', 'Damascus', 'Aleppo'];
+  final cities = ['Damascus', 'Aleppo', 'Homs', 'Latakia'];
 
   showModalBottomSheet(
     context: context,
@@ -131,71 +136,66 @@ void _priceSheet(BuildContext context) {
 
   showModalBottomSheet(
     context: context,
-    builder: (_) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Obx(
-          () => Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // TITLE
-              const Text(
-                'Price range',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+    builder: (_) => Padding(
+      padding: const EdgeInsets.all(16),
+      child: Obx(
+        () => Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // 🔹 TITLE
+            const Text(
+              'Price range',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            ),
+
+            const SizedBox(height: 12),
+
+            // PRICE NUMBERS
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('\$${filter.minPrice.value.toInt()}'),
+                Text('\$${filter.maxPrice.value.toInt()}'),
+              ],
+            ),
+
+            // SLIDER
+            RangeSlider(
+              values: RangeValues(filter.minPrice.value, filter.maxPrice.value),
+              min: 0,
+              max: 1000,
+              divisions: 100,
+              labels: RangeLabels(
+                '\$${filter.minPrice.value.toInt()}',
+                '\$${filter.maxPrice.value.toInt()}',
               ),
+              onChanged: (v) => filter.setPriceRange(v.start, v.end),
+            ),
 
-              const SizedBox(height: 12),
+            const SizedBox(height: 16),
 
-              // PRICE NUMBERS
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            // 🔹 APPLY BUTTON
+            SizedBox(
+              width: double.infinity,
+              child: Row(
                 children: [
-                  Text('\$${filter.minPrice.value.toInt()}'),
-                  Text('\$${filter.maxPrice.value.toInt()}'),
+                  ElevatedButton(
+                    onPressed: () {
+                      filter.clearPrice();
+                      Get.back();
+                    },
+                    child: const Text('Cancel'),
+                  ),
+                  Spacer(),
+                  ElevatedButton(
+                    onPressed: () => Get.back(),
+                    child: const Text('Apply'),
+                  ),
                 ],
               ),
-
-              // SLIDER
-              RangeSlider(
-                values: RangeValues(
-                  filter.minPrice.value,
-                  filter.maxPrice.value,
-                ),
-                min: 0,
-                max: 1000,
-                divisions: 100,
-                labels: RangeLabels(
-                  '\$${filter.minPrice.value.toInt()}',
-                  '\$${filter.maxPrice.value.toInt()}',
-                ),
-                onChanged: (v) => filter.setPriceRange(v.start, v.end),
-              ),
-
-              const SizedBox(height: 16),
-
-              // APPLY BUTTON
-              SizedBox(
-                width: double.infinity,
-                child: Row(
-                  children: [
-                    ElevatedButton(
-                      onPressed: () {
-                        filter.clearPrice();
-                        Get.back();
-                      },
-                      child: const Text('Cancel'),
-                    ),
-                    Spacer(),
-                    ElevatedButton(
-                      onPressed: () => Get.back(),
-                      child: const Text('Apply'),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     ),
@@ -208,27 +208,25 @@ void _guestsSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
     builder: (_) => Obx(
-      () => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              IconButton(
-                icon: const Icon(Icons.remove),
-                onPressed: () {
-                  if (filter.guests.value > 1) {
-                    filter.setGuests(filter.guests.value - 1);
-                  }
-                },
-              ),
-              Text('${filter.guests.value} Guests'),
-              IconButton(
-                icon: const Icon(Icons.add),
-                onPressed: () => filter.setGuests(filter.guests.value + 1),
-              ),
-            ],
-          ),
+      () => Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            IconButton(
+              icon: const Icon(Icons.remove),
+              onPressed: () {
+                if (filter.guests.value > 1) {
+                  filter.setGuests(filter.guests.value - 1);
+                }
+              },
+            ),
+            Text('${filter.guests.value} Guests'),
+            IconButton(
+              icon: const Icon(Icons.add),
+              onPressed: () => filter.setGuests(filter.guests.value + 1),
+            ),
+          ],
         ),
       ),
     ),

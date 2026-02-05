@@ -2,6 +2,7 @@ import 'package:airbnb_v1/models/booking.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/booking_controller.dart';
+import '../widgets/booking_calendar.dart';
 
 class BookingHistoryScreen extends StatelessWidget {
   final bookingController = Get.find<BookingController>();
@@ -9,10 +10,10 @@ class BookingHistoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Your Trips')),
-      body: Obx(() {
+      appBar: AppBar(title:  Text('Your Trips'.tr)),
+      body: RefreshIndicator(child: Obx(() {
         if (bookingController.bookings.isEmpty) {
-          return const Center(child: Text('No trips yet'));
+          return  Center(child: Text('No trips yet'.tr));
         }
 
         return ListView(
@@ -20,17 +21,24 @@ class BookingHistoryScreen extends StatelessWidget {
           children: [
             _section(
               context: context,
-              title: 'Upcoming & Past Trips',
+              title: 'Upcoming & Past Trips'.tr,
               bookings: bookingController.confirmedBookings,
             ),
             _section(
               context: context,
-              title: 'Cancelled',
+              title: 'Cancelled'.tr,
               bookings: bookingController.declinedBookings,
+            ),
+            _section(
+              context: context,
+              title: 'Pending'.tr,
+              bookings: bookingController.pendingBookings,
             ),
           ],
         );
-      }),
+      }), onRefresh: () async {
+    await bookingController.fetchBookings(); // 👈 your refresh logic
+    }),
     );
   }
 
@@ -70,42 +78,41 @@ class BookingHistoryScreen extends StatelessWidget {
                     ),
                   ),
 
-                  if (booking.status == BookingStatus.confirmed) ...[
+                  if ( booking.status == BookingStatus.pending) ...[
                     const Divider(),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         TextButton(
                           onPressed: () async {
-                            final picked = await showDateRangePicker(
-                              context: context,
-                              firstDate: DateTime.now(),
-                              lastDate: DateTime.now().add(
-                                const Duration(days: 365),
+                            Get.bottomSheet(
+                              Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: const BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                                ),
+                                child: BookingCalendar(
+                                  property: booking.property,
+                                  onRangeSelected: (range) {
+                                    // 👈 save to your controller exactly like you wanted
+                                   bookingController.editBooking(booking, range.start, range.end);
+                                    print("Saved Start: ${range.start}, End: ${range.end}");
+                                  },
+                                ),
                               ),
-                              initialDateRange: DateTimeRange(
-                                start: booking.checkIn,
-                                end: booking.checkOut,
-                              ),
+                              isScrollControlled: true,
                             );
-
-                            if (picked != null) {
-                              bookingController.editBooking(
-                                booking,
-                                picked.start,
-                                picked.end,
-                              );
-                            }
                           },
-                          child: const Text('Edit'),
+                          child:  Text('Edit'.tr),
                         ),
                         TextButton(
                           onPressed: () {
                             Get.defaultDialog(
-                              title: 'Cancel booking?',
-                              middleText: 'This action cannot be undone',
-                              textConfirm: 'Yes, cancel',
-                              textCancel: 'No',
+                              title: 'Cancel booking?'.tr,
+                              middleText: 'This action cannot be undone'.tr,
+                              textConfirm: 'Yes, cancel'.tr,
+                              textCancel: 'No'.tr,
                               confirmTextColor: Colors.white,
                               onConfirm: () {
                                 bookingController.cancelBooking(booking);
@@ -113,8 +120,8 @@ class BookingHistoryScreen extends StatelessWidget {
                               },
                             );
                           },
-                          child: const Text(
-                            'Cancel',
+                          child:  Text(
+                            'Cancel'.tr,
                             style: TextStyle(color: Colors.red),
                           ),
                         ),

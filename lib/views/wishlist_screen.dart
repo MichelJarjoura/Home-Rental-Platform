@@ -21,18 +21,17 @@ class WishlistScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               width: double.infinity,
-              child: const Text(
-                'Wishlist',
+              child:  Text(
+                'Wishlist'.tr,
                 style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
               ),
             ),
             // Content
             Expanded(
               child: Obx(() {
-                final wishlistedProperties = properties
+                final wishlistedProperties = propertiesss
                     .where((p) => wishlistController.wishlist.contains(p.id))
                     .toList();
-
                 if (wishlistedProperties.isEmpty) {
                   return _EmptyWishlist();
                 }
@@ -41,6 +40,8 @@ class WishlistScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   itemCount: wishlistController.wishlist.length,
                   itemBuilder: (context, index) {
+                    print(index);
+                    print(wishlistedProperties.length);
                     final property = wishlistedProperties[index];
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 24),
@@ -80,14 +81,14 @@ class _EmptyWishlist extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'No wishlisted places yet',
+             Text(
+              'No wishlisted places yet'.tr,
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
-              'Start exploring and save your favorite places to stay',
+              'Start exploring and save your favorite places to stay'.tr,
               style: TextStyle(fontSize: 15, color: Colors.grey.shade600),
               textAlign: TextAlign.center,
             ),

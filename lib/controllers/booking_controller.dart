@@ -17,32 +17,31 @@ class BookingController extends GetxController {
     super.onInit();
     fetchBookings();
   }
+
   final Dio _dio = Dio();
   final RxBool isLoading = false.obs;
   final RxString error = ''.obs;
 
-  Future<void> fetchBookings()async{
-   try{
-
+  Future<void> fetchBookings() async {
+    try {
       isLoading.value = true;
-    error.value = '';
+      error.value = '';
 
-    final response = await _dio.get("http://localhost:8000/api/book/show/all",options: Options(headers: {"Authorization": "Bearer $loggedToken"}),);
-    final List data = response.data["bookings"];
-    print(data);
-    final list = data.map((e) => Booking.fromJson(e)).toList();
+      final response = await _dio.get(
+        "http://localhost:8000/api/book/show/all",
+        options: Options(headers: {"Authorization": "Bearer $loggedToken"}),
+      );
+      final List data = response.data["bookings"];
+      final list = data.map((e) => Booking.fromJson(e)).toList();
       bookings.clear();
-     bookings.assignAll(list);
-    print("asdfhjklashdfklhalksdfhkljhasdjklfhjklasdhfjasdhfjklhasdjfkhkjlasdfh");
-    print(bookings[0].status);
-    }
-    catch (e) {
+      bookings.assignAll(list);
+    } catch (e) {
       print(e);
-
     } finally {
       isLoading.value = false;
     }
   }
+
   void setDates(DateTime start, DateTime end) {
     checkIn.value = start;
     checkOut.value = end;
@@ -57,11 +56,10 @@ class BookingController extends GetxController {
 
   /// CONFIRM BOOKING
   Future<void> confirmBooking(Property property) async {
-    DateTime? inn=checkIn.value;
-    String start= DateFormat('yyyy-MM-dd').format(inn!);
-    DateTime? outt=checkOut.value;
-    String end= DateFormat('yyyy-MM-dd').format(outt!);
-
+    DateTime? inn = checkIn.value;
+    String start = DateFormat('yyyy-MM-dd').format(inn!);
+    DateTime? outt = checkOut.value;
+    String end = DateFormat('yyyy-MM-dd').format(outt!);
 
     bookings.add(
       Booking(
@@ -127,11 +125,11 @@ class BookingController extends GetxController {
 
   void editBooking(Booking booking, DateTime newCheckIn, DateTime newCheckOut) {
     final index = bookings.indexOf(booking);
-    DateTime? inn=newCheckIn;
-    String start= DateFormat('yyyy-MM-dd').format(inn!);
-    DateTime? outt=newCheckOut;
-    String end= DateFormat('yyyy-MM-dd').format(outt!);
-    print("object");
+    DateTime? inn = newCheckIn;
+    String start = DateFormat('yyyy-MM-dd').format(inn);
+    DateTime? outt = newCheckOut;
+    String end = DateFormat('yyyy-MM-dd').format(outt);
+
     if (index != -1) {
       bookings[index] = Booking(
         property: booking.property,
@@ -141,91 +139,91 @@ class BookingController extends GetxController {
         createdAt: booking.createdAt,
       );
     }
-    print(booking.id);
-    print(start);
-    print(end);
+
     submitEditBooking(booking.id!, start, end);
   }
-  final BookingApi apiService =BookingApi();
-  Future<int?> submitBooking(int id,String start,String end)async{
-    isLoading.value=true;
-    try{
-      final response=await apiService.createBooking(id: id, checkIn: start, checkOut: end);
-      if(response.statusCode==200){
+
+  final BookingApi apiService = BookingApi();
+  Future<int?> submitBooking(int id, String start, String end) async {
+    isLoading.value = true;
+    try {
+      final response = await apiService.createBooking(
+        id: id,
+        checkIn: start,
+        checkOut: end,
+      );
+      if (response.statusCode == 200) {
         Get.snackbar("Success", "you reverse a booking wait until host accept");
         final List data = response.data["bookings"];
-        print(data);
+
         final list = data.map((e) => Booking.fromJson(e)).toList();
         return list[0].id;
       }
-      else{
-        print(response.statusCode);
-        print(response);
-      }
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      isLoading.value = false;
     }
-    catch(e){
-      Get.snackbar("Error",e.toString());
-    }
-    finally{
-      isLoading.value=false;
-    }
+    return null;
   }
-  Future<void> submitEditBooking(int id,String start,String end)async{
-    isLoading.value=true;
-    try{
-      final response=await apiService.updateBooking(id: id, checkIn: start, checkOut: end, );
-      if(response.statusCode==200){
-        Get.snackbar("Success", "updated");
 
-      }
-      else{
+  Future<void> submitEditBooking(int id, String start, String end) async {
+    isLoading.value = true;
+    try {
+      final response = await apiService.updateBooking(
+        id: id,
+        checkIn: start,
+        checkOut: end,
+      );
+      if (response.statusCode == 200) {
+        Get.snackbar("Success", "updated");
+      } else {
         print(response.statusCode);
         print(response.data);
       }
-    }
-    catch(e){
-      Get.snackbar("Error",e.toString());
-    }
-    finally{
-      isLoading.value=false;
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      isLoading.value = false;
     }
   }
-  Future<void> submitRemoveBooking(int id)async{
-    isLoading.value=false;
-    try{
-      final response=await apiService.removeBooking(id: id);if(response.statusCode==200){
-        Get.snackbar("Success", "updated");
 
-      }
-      else{
+  Future<void> submitRemoveBooking(int id) async {
+    isLoading.value = false;
+    try {
+      final response = await apiService.removeBooking(id: id);
+      if (response.statusCode == 200) {
+        Get.snackbar("Success", "updated");
+      } else {
         print(response.statusCode);
         print(response.data);
       }
-    }
-    catch(e){
-      Get.snackbar("Error",e.toString());
-    }
-    finally{
-      isLoading.value=false;
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      isLoading.value = false;
     }
   }
 }
-class BackendBookingController extends GetxController{
-  final Dio _dio=Dio();
-  final RxList<BackendBooking> bookings=<BackendBooking>[].obs;
+
+class BackendBookingController extends GetxController {
+  final Dio _dio = Dio();
+  final RxList<BackendBooking> bookings = <BackendBooking>[].obs;
   final RxBool isLoading = false.obs;
   final RxString error = ''.obs;
   final String baseUrl = "http://127.0.0.1:8000";
-  Future<void> fetchApartmentBookings(Property p,int id)async{
-    try{
+  Future<void> fetchApartmentBookings(Property p, int id) async {
+    try {
       isLoading.value = true;
       error.value = '';
 
-      final response = await _dio.get("$baseUrl/api/book/ShowOneApartmentBooking/$id/");
+      final response = await _dio.get(
+        "$baseUrl/api/book/ShowOneApartmentBooking/$id/",
+      );
       final List data = response.data['booking'];
-      final list =data.map((e)=>BackendBooking.fromJson(e)).toList();
-      p.bookings=list;
-    }catch (e) {
+      final list = data.map((e) => BackendBooking.fromJson(e)).toList();
+      p.bookings = list;
+    } catch (e) {
       error.value = "Failed to load apartments";
       print(e);
     } finally {

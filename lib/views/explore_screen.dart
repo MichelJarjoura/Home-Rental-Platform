@@ -1,10 +1,13 @@
-import 'package:airbnb_v1/controllers/property_controller';
+import 'package:airbnb_v1/controllers/appartment_controller.dart';
+import 'package:airbnb_v1/controllers/booking_controller.dart';
+import 'package:airbnb_v1/controllers/property_controller.dart';
+import 'package:airbnb_v1/controllers/wishlist_controller.dart';
+import 'package:airbnb_v1/models/property.dart';
 import 'package:airbnb_v1/widgets/filter_chip.dart';
 import 'package:flutter/material.dart' hide FilterChip;
 import 'package:get/get.dart';
 import '../controllers/filter_controller.dart';
 import '../widgets/property_card.dart';
-import '../widgets/searchbar.dart';
 
 class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
@@ -194,37 +197,6 @@ void _priceSheet(BuildContext context) {
                   ),
                 ],
               ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
-void _guestsSheet(BuildContext context) {
-  final filter = Get.find<FilterController>();
-
-  showModalBottomSheet(
-    context: context,
-    builder: (_) => Obx(
-      () => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            IconButton(
-              icon: const Icon(Icons.remove),
-              onPressed: () {
-                if (filter.guests.value > 1) {
-                  filter.setGuests(filter.guests.value - 1);
-                }
-              },
-            ),
-            Text('${filter.guests.value} Guests'),
-            IconButton(
-              icon: const Icon(Icons.add),
-              onPressed: () => filter.setGuests(filter.guests.value + 1),
             ),
           ],
         ),

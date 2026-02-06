@@ -4,14 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 
-
-
 class RegisterTab extends StatelessWidget {
   const RegisterTab({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var  formkey = GlobalKey<FormState>();
+    var formkey = GlobalKey<FormState>();
     AuthController controllera = Get.put(AuthController());
     RegisterController controller = Get.put(RegisterController());
     return SingleChildScrollView(
@@ -77,8 +75,8 @@ class RegisterTab extends StatelessWidget {
             Obx(() {
               return TextFormField(
                 onChanged: (value) {
-                formkey.currentState!.validate();
-              },
+                  formkey.currentState!.validate();
+                },
                 controller: controller.passwordController,
                 validator: FormBuilderValidators.password(),
                 obscureText: !controllera.isPasswordVisible.value,
@@ -115,54 +113,26 @@ class RegisterTab extends StatelessWidget {
                     onPressed: () async {
                       DateTime? newdate = await showDatePicker(
                         context: context,
-                        initialDate: controllera.Birthday.value,
+                        initialDate: controllera.birthday.value,
                         firstDate: DateTime(1800),
                         lastDate: DateTime(3000),
                       );
                       if (newdate != null) {
-                        controllera.Birthday.value = newdate;
+                        controllera.birthday.value = newdate;
                         controllera.dateIsEmpty.value =
                             !controllera.dateIsEmpty.value;
-                            String date="${newdate.year}-${newdate.month}-${newdate.day}";
-                        controller.dateController.text=date;
+                        String date =
+                            "${newdate.year}-${newdate.month}-${newdate.day}";
+                        controller.dateController.text = date;
                       }
                     },
                     child: Obx(() {
                       return Text(
                         controllera.dateIsEmpty.value
                             ? 'Select Date'
-                            : '${controllera.Birthday.value.day}/${controllera.Birthday.value.month}/${controllera.Birthday.value.year}',
+                            : '${controllera.birthday.value.day}/${controllera.birthday.value.month}/${controllera.birthday.value.year}',
                       );
                     }),
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 20,),
-            Row(
-              children: [
-                Text('import a personal image'),
-                SizedBox(width: 10),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () async {
-                      await controller.pickProfileImage();
-                    },
-                    child: Icon(Icons.upload),
-                  ),
-                ),
-              ],
-            ),
-            Row(
-              children: [
-                Text('import your ID image'),
-                SizedBox(width: 10),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () async {
-                      await controller.pickIdImage();
-                    },
-                    child: Icon(Icons.upload),
                   ),
                 ),
               ],
@@ -172,13 +142,14 @@ class RegisterTab extends StatelessWidget {
             Obx(
               () => controller.isLoading.value
                   ? Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    child: CircularProgressIndicator(color: Color(0xFFE11D48),),
-                  )
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: CircularProgressIndicator(
+                        color: Color(0xFFE11D48),
+                      ),
+                    )
                   : ElevatedButton(
                       onPressed: controller.register,
-                        
-                      
+
                       style: ElevatedButton.styleFrom(
                         foregroundColor: Colors.white,
                         backgroundColor: Color(0xFFE11D48),
@@ -197,25 +168,9 @@ class RegisterTab extends StatelessWidget {
                       ),
                     ),
             ),
-
-            // const Center(
-            //   child: Text(
-            //     "OR",
-            //     style: TextStyle(color: Colors.grey, fontSize: 16),
-            //   ),
-            // ),
-            // const SizedBox(height: 30),
-            // const GoogleSignInButton(),
           ],
         ),
       ),
     );
   }
 }
-
-// class PasswordController extends GetxController {
-//   var isPasswordVisible = false.obs;
-//   void togglePasswordVisibility() {
-//     isPasswordVisible.value = !isPasswordVisible.value;
-//   }
-// }

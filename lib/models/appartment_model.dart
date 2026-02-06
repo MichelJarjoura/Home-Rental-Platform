@@ -1,5 +1,3 @@
-import 'package:airbnb_v1/models/user_model.dart';
-
 class Apartment {
   final int id;
   final String title;
@@ -31,7 +29,6 @@ class Apartment {
     required this.isAvailable,
     required this.ownerID,
     required this.imagePaths,
-
   });
 
   factory Apartment.fromJson(Map<String, dynamic> json) {

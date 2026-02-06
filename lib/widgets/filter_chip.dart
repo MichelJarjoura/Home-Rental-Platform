@@ -8,6 +8,7 @@ class FilterChip extends StatelessWidget {
   final VoidCallback onTap;
 
   const FilterChip({
+    super.key,
     required this.label,
     required this.icon,
     required this.onTap,

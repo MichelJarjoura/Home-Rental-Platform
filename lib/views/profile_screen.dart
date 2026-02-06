@@ -1,26 +1,24 @@
 import 'package:airbnb_v1/controllers/navbar_controller.dart';
-import 'package:airbnb_v1/controllers/user_controller.dart';
 import 'package:airbnb_v1/controllers/wishlist_controller.dart';
-import 'package:airbnb_v1/models/property.dart';
 import 'package:airbnb_v1/models/user_model.dart';
 import 'package:airbnb_v1/views/auth/auth_screen.dart';
 import 'package:airbnb_v1/views/main_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../controllers/appartment_controller.dart';
 import '../controllers/booking_controller.dart';
 import '../controllers/filter_controller.dart';
-import '../controllers/property_controller';
+import '../controllers/property_controller.dart';
 import '../controllers/theme_controller.dart';
-String ?loggedToken;
-UserModel ?loggedUser;
-bool isHost=false;
+
+String? loggedToken;
+UserModel? loggedUser;
+bool isHost = false;
+
 class ProfileScreen extends StatelessWidget {
-  ProfileScreen({super.key});
+  const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(ApartmentController());
     final ThemeController themeController = Get.find<ThemeController>();
     final theme = Theme.of(context);
 
@@ -65,13 +63,21 @@ class ProfileScreen extends StatelessWidget {
                           child: ClipOval(
                             child: (loggedUser!.personalPhoto.trim().isNotEmpty)
                                 ? Image.network(
-                              loggedUser!.personalPhoto,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return const Icon(Icons.person, color: Colors.white, size: 32);
-                              },
-                            )
-                                : const Icon(Icons.person, color: Colors.white, size: 32),
+                                    loggedUser!.personalPhoto,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return const Icon(
+                                        Icons.person,
+                                        color: Colors.white,
+                                        size: 32,
+                                      );
+                                    },
+                                  )
+                                : const Icon(
+                                    Icons.person,
+                                    color: Colors.white,
+                                    size: 32,
+                                  ),
                           ),
                         ),
 
@@ -82,7 +88,10 @@ class ProfileScreen extends StatelessWidget {
                             children: [
                               Text(
                                 '${loggedUser?.firstName ?? "Guest"} ${loggedUser?.lastName ?? ""}',
-                                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
 
                               const SizedBox(height: 4),
@@ -99,7 +108,6 @@ class ProfileScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-
 
                   const SizedBox(height: 24),
                   ListTile(
@@ -136,29 +144,25 @@ class ProfileScreen extends StatelessWidget {
                         const Divider(height: 1),
                         _MenuItem(
                           icon: Icons.house_outlined,
-                          label: isHost?'Renting'.tr:'Hosting'.tr,
+                          label: isHost ? 'Renting'.tr : 'Hosting'.tr,
                           onTap: () {
-                            print('h');
-                            print(loggedUser!.isApproved);
-                            print('h');
-                            if(loggedUser!.isApproved) {
+                            if (loggedUser!.isApproved) {
                               if (isHost) {
                                 isHost = !isHost;
                                 Get.back();
-                              }
-                              else {
+                              } else {
                                 isHost = !isHost;
                                 Get.put(HostNavbarController());
                                 Get.to(HostMainScreen());
-
                               }
-                            }
-                            else{
-                              Get.snackbar("Wait Approving", "Your Account has not been approved yet");
+                            } else {
+                              Get.snackbar(
+                                "Wait Approving",
+                                "Your Account has not been approved yet",
+                              );
                             }
                           },
                         ),
-
                       ],
                     ),
                   ),
@@ -169,11 +173,11 @@ class ProfileScreen extends StatelessWidget {
                   _Card(
                     child: InkWell(
                       onTap: () {
-                        loggedUser=null;
-                        loggedToken=null;
-                        isHost=false;
+                        loggedUser = null;
+                        loggedToken = null;
+                        isHost = false;
                         Get.updateLocale(Locale('en'));
-                        Get.offAll(()=>AuthScreen());
+                        Get.offAll(() => AuthScreen());
                         Get.delete<WishlistController>();
                         Get.delete<NavbarController>();
                         Get.delete<FilterController>();
@@ -241,36 +245,6 @@ class _Card extends StatelessWidget {
       ),
       padding: const EdgeInsets.all(16),
       child: child,
-    );
-  }
-}
-
-class _StatCard extends StatelessWidget {
-  final String value;
-  final String label;
-
-  const _StatCard({required this.value, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return _Card(
-      child: Column(
-        children: [
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFFE11D48),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
-          ),
-        ],
-      ),
     );
   }
 }

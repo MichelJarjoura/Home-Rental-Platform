@@ -11,8 +11,6 @@ class RegisterController extends GetxController {
   final phoneController = TextEditingController();
   final dateController = TextEditingController();
   final passwordController = TextEditingController();
-   final ImagePicker _personalpicker = ImagePicker();
-   final ImagePicker _idpicker = ImagePicker();
 
   XFile? profileImage;
   XFile? idImage;
@@ -20,15 +18,10 @@ class RegisterController extends GetxController {
   var isLoading = false.obs;
   final RegisterApiService apiService = RegisterApiService();
 
-  Future<void> pickProfileImage() async {
-     profileImage = await _personalpicker.pickImage(source: ImageSource.gallery);
-  }
-
-  Future<void> pickIdImage() async {
-   idImage = await _idpicker.pickImage(source: ImageSource.gallery);
-    
-  }
-  Future<void> test () async {try{final response = await apiService.test();if (response.statusCode == 200) {
+  Future<void> test() async {
+    try {
+      final response = await apiService.test();
+      if (response.statusCode == 200) {
         Get.snackbar("Success", response.data.toString());
       } else {
         Get.snackbar("Error", "Registration failed");
@@ -50,11 +43,6 @@ class RegisterController extends GetxController {
       return;
     }
 
-    if (profileImage == null || idImage == null) {
-      Get.snackbar("Error", "Both images are required");
-      return;
-    }
-
     isLoading.value = true;
 
     try {
@@ -66,7 +54,6 @@ class RegisterController extends GetxController {
         date: dateController.text,
         password: passwordController.text,
       );
-      
 
       final response = await apiService.registerUser(
         firstName: user.firstName,
@@ -75,12 +62,14 @@ class RegisterController extends GetxController {
         phone: user.phone,
         date: user.date,
         password: user.password,
-        profileImage: profileImage!,
-        idImage: idImage!,
       );
+
       print(response.data);
       if (response.statusCode == 200) {
-        Get.snackbar("Requested", "you can login when approved try after a short period");
+        Get.snackbar(
+          "Requested",
+          "you can login when approved try after a short period",
+        );
         apiService.test();
       } else {
         Get.snackbar("Error", "Registration failed");

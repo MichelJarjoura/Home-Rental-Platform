@@ -1,11 +1,10 @@
-import 'dart:io';
 import 'package:airbnb_v1/models/new_appartment_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../APIs/appartments_api.dart';
- // You need to create this
+// You need to create this
 
 class NewApartmentController extends GetxController {
   // Text controllers
@@ -33,14 +32,7 @@ class NewApartmentController extends GetxController {
   // Pick multiple images
   Future<void> pickImages() async {
     final picked = await _picker.pickMultiImage();
-    if (picked != null) {
-      images.value = picked;
-      for (var img in images) {
-        print("Name: ${img.name}");
-        print("Path: ${img.path}");
-        print("-------------");
-      }
-    }
+    images.value = picked;
   }
 
   // Remove an image
@@ -74,16 +66,16 @@ class NewApartmentController extends GetxController {
 
     try {
       NewAppartmentModel apartment = NewAppartmentModel(
-          title: titleController.text,
-          description: descriptionController.text,
-          totalArea:totalAreaController.text,
-          pricePerDay: pricePerDayController.text,
-          pricePerMonth: pricePerMonthController.text,
-          state: stateController.text,
-          city: cityController.text,
-          street: streetController.text,
-          buildingNumber: buildingNumberController.text,
-          level: levelController.text
+        title: titleController.text,
+        description: descriptionController.text,
+        totalArea: totalAreaController.text,
+        pricePerDay: pricePerDayController.text,
+        pricePerMonth: pricePerMonthController.text,
+        state: stateController.text,
+        city: cityController.text,
+        street: streetController.text,
+        buildingNumber: buildingNumberController.text,
+        level: levelController.text,
       );
 
       final response = await apiService.createApartment(
@@ -103,7 +95,6 @@ class NewApartmentController extends GetxController {
       if (response.statusCode == 201) {
         Get.snackbar("Success", "Apartment created successfully");
       } else {
-        print(response.statusCode);
         Get.snackbar("Error", "Failed to create apartment");
       }
     } catch (e) {
@@ -113,7 +104,7 @@ class NewApartmentController extends GetxController {
     }
   }
 
- // @override
+  // @override
   // void onClose() {
   //   titleController.dispose();
   //   descriptionController.dispose();

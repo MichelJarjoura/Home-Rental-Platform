@@ -1,5 +1,3 @@
-import 'package:airbnb_v1/APIs/rating_api.dart';
-import 'package:airbnb_v1/controllers/BackendRatingController.dart';
 import 'package:airbnb_v1/controllers/booking_controller.dart';
 import 'package:airbnb_v1/controllers/propertydetails_controller.dart';
 import 'package:flutter/material.dart';
@@ -125,7 +123,7 @@ class PropertydetailScreen extends StatelessWidget {
                       const Divider(height: 32),
                       _PriceSection(property),
                       const Divider(height: 32),
-                      _DescriptionSection(),
+                      _DescriptionSection(property.description),
                       const Divider(height: 32),
                       _BookingSection(
                         property: property,

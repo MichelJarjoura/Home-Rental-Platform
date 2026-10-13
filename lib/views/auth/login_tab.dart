@@ -73,37 +73,20 @@ class LoginTab extends StatelessWidget {
                     color: Colors.grey,
                   ),
 
-                  // 4. Suffix Icon Button
                   suffixIcon: IconButton(
-                    // Use the reactive state to select the correct icon
                     icon: Icon(
                       co.isPasswordVisible.value
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
                       color: Colors.grey,
                     ),
-                    // 5. Call the toggle method on button press
+
                     onPressed: co.togglePasswordVisibility,
                   ),
                 ),
               );
             }),
-            // const SizedBox(height: 10),
-            // Align(
-            //   alignment: Alignment.centerRight,
-            //   child: TextButton(
-            //     onPressed: () {
-            //       // Logic for Forgot Password goes here
-            //     },
-            //     child: const Text(
-            //       'Forgot Password?',
-            //       style: TextStyle(
-            //         color: Colors.teal,
-            //         fontWeight: FontWeight.w600,
-            //       ),
-            //     ),
-            //   ),
-            // ),
+
             const SizedBox(height: 30),
             Obx(
               () => controller.isLoading.value
@@ -129,30 +112,6 @@ class LoginTab extends StatelessWidget {
                     ),
             ),
             const SizedBox(height: 30),
-            // const Center(
-            //   child: Text(
-            //     "OR",
-            //     style: TextStyle(color: Colors.grey, fontSize: 16),
-            //   ),
-            // ),
-            // Obx(() {
-            //   return TextButton(
-            //     onPressed: () {
-            //       c.toggle_input();
-            //     },
-            //     child: Text(
-            //       c.using_email.value
-            //           ? 'Log in using Phone Number'
-            //           : 'Log in using email',
-            //       style: const TextStyle(
-            //         color: Colors.teal,
-            //         fontWeight: FontWeight.w600,
-            //       ),
-            //     ),
-            //   );
-            // }),
-
-            // const GoogleSignInButton(),
           ],
         ),
       ),
